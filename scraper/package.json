@@ -1,12 +1,13 @@
 {
   "name": "archive-scraper",
   "version": "1.0.0",
-  "description": "Puppeteer scraper for Rivne archives",
+  "description": "Archive scraper for Rivne State Archive and JewArchive",
   "main": "scraper.ts",
   "scripts": {
     "start": "ts-node scraper.ts",
     "test": "vitest run",
     "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
     "build": "tsc"
   },
   "keywords": [],
