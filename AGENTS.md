@@ -34,9 +34,9 @@
   - Скрапер (`scraper/`):
     - `npm test --prefix scraper`
     - `npm run build --prefix scraper`
-  - Основний веб-застосунок (якщо зміни зачіпають Next.js / UI / `lib/` / `scripts/` / кореневі залежності):
-    - `npm run lint`
-    - `npm run build`
+  - Основний веб-застосунок (якщо зміни зачіпають Next.js / UI / `lib/` / `scripts/` / кореневі залежності / конфігурацію збірки):
+    - `npm run build` (включає `prebuild` Python/Node-скрипти та `next build`)
+    - `npm run lint` (за наявності актуальної ESLint-конфігурації; у Next.js 16 команда `next lint` видалена)
 - Усі тести та перевірка типів мають завершуватися без помилок.
 
 ### 2.3. Доповнення новими тестами

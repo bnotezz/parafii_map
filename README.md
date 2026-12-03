@@ -51,9 +51,22 @@ https://rv.archives.gov.ua/dovidkovyj-aparat
 
 Для автоматизації всіх етапів обробки даних використовується скрипт `scripts/master.py`, який послідовно викликає всі необхідні процеси конвертації.
 
-## Візуалізація
+## Візуалізація та збірка (Next.js + Cloudflare Pages)
 
-Для візуалізації данних, створено веб проєкт на next.js
+Для візуалізації даних створено статичний вебпроєкт на Next.js (`output: "export"` у `next.config.js`).
+
+### Локальна збірка
+
+```sh
+pnpm install --frozen-lockfile
+npm run build
+```
+
+Команда `npm run build` автоматично запускає `prebuild` (`scripts/export_parafii_to_tree_view.py`, `scripts/export_parafii_to_geojson.py`, `scripts/copy-data.mjs`, `scripts/generate-sitemap.mjs`) і формує статичний білд у `out/`.
+
+### Cloudflare Pages
+
+На Cloudflare Pages збірка працює через `pnpm install` + `npx @cloudflare/next-on-pages@1` (з конфігурацією у `wrangler.jsonc`). Кореневий файл [`.npmrc`](./.npmrc) встановлює `legacy-peer-deps=true`, щоб уникнути конфлікту peer-залежностей між `@cloudflare/next-on-pages@1.13.16` (`@cloudflare/workers-types@^4`) та новішими версіями `wrangler` (`^5`) під час `npx`. Оскільки застосунок повністю статичний (`output: "export"`), у майбутньому в налаштуваннях Cloudflare Pages можна перейти на прямий деплой `npm run build` з директорією `out`.
 
 
 ## Внесок
