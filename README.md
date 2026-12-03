@@ -42,31 +42,56 @@ https://rv.archives.gov.ua/dovidkovyj-aparat
 
 ## Використані технології
 
-- **Python** – для обробки та конвертації даних.
-- **Nominatim geocoder** – для отримання координат населених пунктів.
-- **GeoJSON** – для зберігання географічної інформації.
-- **Leaflet.js** – для створення інтерактивної мапи.
+- **Astro 7** — статична генерація ~511 сторінок (0 KB React JS на контентних сторінках, ізольовані острови інтерактивності, вбудований Fonts API та `@astrojs/sitemap`).
+- **Cloudflare Workers (Static Assets)** — швидкий деплой на глобальний edge CDN без витрат Worker CPU, із підтримкою Preview URLs, `_headers`, `_redirects` та кастомної сторінки `404.html`.
+- **MapLibre GL JS v6 + OpenFreeMap** — векторна WebGL-карта з кластеризацією, фільтрацією конфесій і підтримкою світлої/темної теми без API-ключів.
+- **shadcn/ui v4 (Base UI) + Tailwind CSS v4** — сучасні доступні компоненти інтерфейсу та OKLCH дизайн-система.
+- **Python + GeoJSON** — обробка, геокодування (Nominatim / Overpass) та експорт даних каталогу.
 
 ## Запуск процесу обробки даних
 
 Для автоматизації всіх етапів обробки даних використовується скрипт `scripts/master.py`, який послідовно викликає всі необхідні процеси конвертації.
 
-## Візуалізація та збірка (Next.js + Cloudflare Pages)
+## Візуалізація та збірка (Astro 7 + Cloudflare Workers)
 
-Для візуалізації даних створено статичний вебпроєкт на Next.js (`output: "export"` у `next.config.js`).
+Для візуалізації даних створено повністю статичний вебпроєкт на **Astro 7** (`output: "static"` у [`astro.config.mjs`](./astro.config.mjs)) із деплоєм на **Cloudflare Workers Static Assets** ([`wrangler.jsonc`](./wrangler.jsonc)).
 
-### Локальна збірка
+### Локальний запуск і перевірка
+
+Потрібні **Node.js ≥ 22.22**, **pnpm** та **Python 3**:
 
 ```sh
 pnpm install --frozen-lockfile
-npm run build
+pnpm dev            # Локальний сервер розробки (Vite 8 + HMR)
+pnpm check          # Сувора перевірка типів Astro / TypeScript
+pnpm test           # Unit- та інтеграційні тести (Vitest + Zod 4)
+pnpm build          # Експорт даних Python + статична збірка у dist/
+pnpm preview:cf     # Локальний перегляд через Cloudflare Workers (wrangler dev)
 ```
 
-Команда `npm run build` автоматично запускає `prebuild` (`scripts/export_parafii_to_tree_view.py`, `scripts/export_parafii_to_geojson.py`, `scripts/copy-data.mjs`, `scripts/generate-sitemap.mjs`) і формує статичний білд у `out/`.
+Команда `pnpm build` автоматично запускає `prebuild` (`scripts/export_parafii_to_tree_view.py`, `scripts/export_parafii_to_geojson.py`) та формує статичний білд у `dist/`, включаючи `/data/parafii.geojson`, `/data/search-index.json`, `/sitemap-index.xml`, `/robots.txt`, `/manifest.webmanifest`, `404.html`, `_headers` та `_redirects`.
 
-### Cloudflare Pages
+### Деплой на Cloudflare Workers (Workers Builds)
 
-На Cloudflare Pages збірка працює через `pnpm install` + `npx @cloudflare/next-on-pages@1` (з конфігурацією у `wrangler.jsonc`). Кореневий файл [`.npmrc`](./.npmrc) встановлює `legacy-peer-deps=true`, щоб уникнути конфлікту peer-залежностей між `@cloudflare/next-on-pages@1.13.16` (`@cloudflare/workers-types@^4`) та новішими версіями `wrangler` (`^5`) під час `npx`. Оскільки застосунок повністю статичний (`output: "export"`), у майбутньому в налаштуваннях Cloudflare Pages можна перейти на прямий деплой `npm run build` з директорією `out`.
+Конфігурація у [`wrangler.jsonc`](./wrangler.jsonc) вже налаштована для роботи без кастомного домену (`workers_dev: true`, `preview_urls: true`, `previews: {}`, `observability.enabled: true`, `assets.html_handling: "auto-trailing-slash"`, `assets.not_found_handling: "404-page"`), а заголовки безпеки/кешування та редіректи (`/sitemap.xml` → `/sitemap-index.xml`) задаються вручну у [`public/_headers`](./public/_headers) та [`public/_redirects`](./public/_redirects).
+
+Для підключення автодеплою та PR Preview у **Cloudflare Dashboard**:
+1. Перейдіть у **Compute (Workers & Pages) → Create application → Import a repository** та оберіть цей репозиторій.
+2. Задайте команди збірки:
+   - **Build command:** `pnpm run build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Preview command (для PR/гілок):** `npx wrangler preview`
+3. У **Variables and Secrets (Build variables)** за потреби задайте:
+   - `SITE_URL` — публічний URL воркера (наприклад `https://daro-metric-map.<subdomain>.workers.dev` або майбутній кастомний домен; за замовчуванням використовується `https://daro-metric-map.pages.dev`).
+   - `PUBLIC_GA_ID` — ідентифікатор Google Analytics (опційно).
+
+Для ручного деплою з термінала:
+```sh
+pnpm run deploy          # Продакшн-деплой
+pnpm run deploy:preview  # Preview-деплой
+```
+
+> **Примітка щодо домену `daro-metric-map.pages.dev`:** Cloudflare Workers не прив’язується напряму до піддомену `*.pages.dev` (він працює на `*.workers.dev` або власному кастомному домені). Усі внутрішні маршрути (`/`, `/about/`, `/search/`, `/hierarchy/...`, `/parafia/[id]/`, `/data/parafii.geojson`, редіректи `/sitemap.xml` → `/sitemap-index.xml`) збережено 1-в-1. Щоб наявні закладки на `https://daro-metric-map.pages.dev/...` продовжили працювати після повного переходу на `*.workers.dev`, залиште старий проєкт Pages з одним правилом редіректу `/* https://daro-metric-map.<subdomain>.workers.dev/:splat 301` у `_redirects` або переведіть обидва на власний домен.
 
 
 ## Внесок

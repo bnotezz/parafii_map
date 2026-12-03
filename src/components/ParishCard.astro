@@ -1,0 +1,115 @@
+---
+import ReligionIcon from '@/components/icons/ReligionIcon.astro';
+import { getReligionMeta } from '@/lib/religion';
+import type { ParishSummary } from '@/lib/data';
+import { getParishUrl } from '@/lib/url';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  parish: ParishSummary;
+  showSettlements?: boolean;
+}
+
+const { parish, showSettlements = true } = Astro.props;
+const meta = getReligionMeta(parish.religion);
+const locationTooltip = [
+  parish.regionName,
+  parish.districtName,
+  parish.hromadaName,
+  parish.settlementName,
+]
+  .filter(Boolean)
+  .join(', ');
+---
+
+<article class="@container cv-auto group flex h-full flex-col justify-between rounded-xl border bg-card p-5 text-card-foreground shadow-2xs transition-all hover:border-primary/40 hover:shadow-md">
+  <div class="flex flex-col gap-3">
+    <div class="flex items-start gap-3">
+      <div class="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/60">
+        <ReligionIcon religion={parish.religion} class="size-4" />
+      </div>
+      <div class="min-w-0 flex-1">
+        <h3 class="font-serif text-base font-semibold leading-snug text-foreground">
+          <a
+            href={getParishUrl(parish.id)}
+            class="transition-colors hover:text-primary focus-visible:outline-none focus-visible:underline"
+          >
+            {parish.title}
+          </a>
+        </h3>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5 text-sm text-muted-foreground">
+      {parish.churchSettlement && (
+        <div class="flex items-center gap-1.5" title={locationTooltip || parish.churchSettlement}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 shrink-0 opacity-75" aria-hidden="true">
+            <path d="M10 9h4" />
+            <path d="M12 7v5" />
+            <path d="M14 22v-4a2 2 0 0 0-4 0v4" />
+            <path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22" />
+            <path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7" />
+          </svg>
+          <span class="truncate">{parish.churchSettlement}</span>
+        </div>
+      )}
+
+      {showSettlements && parish.settlements && (
+        <div class="flex items-start gap-1.5" title={parish.settlements}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-3.5 shrink-0 opacity-75" aria-hidden="true">
+            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span class="line-clamp-2 text-xs leading-relaxed">{parish.settlements}</span>
+        </div>
+      )}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+      <span class={cn('inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium', meta.badgeClass)}>
+        {meta.label}
+      </span>
+      {parish.booksCount > 0 && (
+        <span class="inline-flex items-center rounded-md border bg-muted/60 px-2 py-0.5 font-mono text-xs text-muted-foreground">
+          {parish.booksCount} кн.
+        </span>
+      )}
+      {parish.digitizedCount > 0 && (
+        <span class="inline-flex items-center rounded-md border border-scan/30 bg-scan-surface px-2 py-0.5 font-mono text-xs font-medium text-scan-surface-fg">
+          {parish.digitizedCount} онлайн
+        </span>
+      )}
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-2 border-t pt-3">
+    {parish.coordinates ? (
+      <a
+        href={`/?focus=${encodeURIComponent(parish.id)}`}
+        class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v3" />
+          <path d="M12 19v3" />
+          <path d="M2 12h3" />
+          <path d="M19 12h3" />
+        </svg>
+        <span>На мапі</span>
+      </a>
+    ) : (
+      <span />
+    )}
+
+    <a
+      href={getParishUrl(parish.id)}
+      class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+    >
+      <span>Детальніше</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</article>

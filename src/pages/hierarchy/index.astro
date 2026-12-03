@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { countParishesInRegion, getHierarchyTree } from '@/lib/data';
+import { pluralUk } from '@/lib/format';
+import { getHierarchyUrl } from '@/lib/url';
+
+const regions = getHierarchyTree();
+---
+
+<BaseLayout
+  title="Список парафій за адміністративним поділом"
+  description="Перегляд каталогу метричних книг ДАРО за сучасним адміністративно-територіальним поділом: області, райони та громади"
+  canonicalPath="/hierarchy/"
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <header class="mb-8 flex flex-col gap-2 text-center">
+      <p class="text-xs font-semibold tracking-wider text-primary uppercase">
+        Адміністративний поділ
+      </p>
+      <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        Список парафій
+      </h1>
+      <p class="mx-auto max-w-2xl text-base text-muted-foreground">
+        Оберіть область, щоб переглянути райони, громади та відповідні парафії з каталогу ДАРО
+      </p>
+    </header>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {regions.map((region) => {
+        const isOthers = region.name === 'Інші';
+        const href = isOthers ? '/hierarchy/others/' : getHierarchyUrl(region.name);
+        const parishCount = countParishesInRegion(region);
+        const districtCount = region.districts.length;
+
+        return (
+          <a
+            href={href}
+            class="group flex flex-col justify-between gap-5 rounded-xl border bg-card p-5 text-card-foreground shadow-2xs transition-all hover:border-primary/40 hover:shadow-md"
+          >
+            <div class="flex items-start gap-3.5">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h2 class="font-serif text-lg font-semibold leading-snug text-foreground group-hover:text-primary">
+                  {region.name}
+                </h2>
+                <p class="mt-1 text-sm text-muted-foreground">
+                  {isOthers
+                    ? 'Парафії поза сучасними межами областей України'
+                    : pluralUk(districtCount, 'район', 'райони', 'районів')}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t pt-3 text-xs">
+              <span class="rounded-md border bg-muted/60 px-2 py-0.5 font-mono text-muted-foreground">
+                {pluralUk(parishCount, 'парафія', 'парафії', 'парафій')}
+              </span>
+              <span class="inline-flex items-center gap-1 font-medium text-primary">
+                <span>{isOthers ? 'Переглянути парафії' : 'Переглянути райони'}</span>
+                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

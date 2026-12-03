@@ -1,0 +1,123 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HierarchyBreadcrumbs from '@/components/HierarchyBreadcrumbs.astro';
+import { getHierarchyTree } from '@/lib/data';
+import { pluralUk } from '@/lib/format';
+import type { TreeDistrict, TreeRegion } from '@/lib/schemas';
+import { resolveSiteUrl } from '@/lib/site';
+import { getHierarchyUrl, normalizeForUrl } from '@/lib/url';
+
+export function getStaticPaths() {
+  const tree = getHierarchyTree();
+  const paths: Array<{
+    params: { region: string; district: string };
+    props: { region: TreeRegion; district: TreeDistrict };
+  }> = [];
+
+  for (const region of tree) {
+    if (region.name.includes('Інші')) continue;
+    for (const district of region.districts) {
+      paths.push({
+        params: {
+          region: normalizeForUrl(region.name),
+          district: normalizeForUrl(district.name),
+        },
+        props: { region, district },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  region: TreeRegion;
+  district: TreeDistrict;
+}
+
+const { region, district } = Astro.props;
+const regionUrl = getHierarchyUrl(region.name);
+const canonicalPath = getHierarchyUrl(region.name, district.name);
+const baseUrl = resolveSiteUrl(Astro.site);
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Список парафій', item: `${baseUrl}/hierarchy/` },
+    { '@type': 'ListItem', position: 2, name: region.name, item: `${baseUrl}${regionUrl}` },
+    { '@type': 'ListItem', position: 3, name: district.name, item: `${baseUrl}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Метричні книги — ${district.name}, ${region.name}`}
+  description={`Перегляд метричних книг району ${district.name} (${region.name}) у фондах Державного архіву Рівненської області`}
+  canonicalPath={canonicalPath}
+  jsonLd={breadcrumbJsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <HierarchyBreadcrumbs
+      items={[
+        { label: region.name, href: regionUrl },
+        { label: district.name },
+      ]}
+    />
+
+    <header class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+          {district.name}
+        </h1>
+        <p class="mt-1 text-base text-muted-foreground">
+          {region.name} · оберіть громаду для перегляду парафій
+        </p>
+      </div>
+      <a
+        href={regionUrl}
+        class="inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        <span aria-hidden="true">←</span>
+        <span>До районів</span>
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {district.hromadas.map((hromada) => {
+        const parishCount = hromada.settlements.reduce(
+          (sum, st) => sum + st.parafii.length,
+          0,
+        );
+        return (
+          <a
+            href={getHierarchyUrl(region.name, district.name, hromada.name)}
+            class="group flex flex-col justify-between gap-4 rounded-xl border bg-card p-5 text-card-foreground shadow-2xs transition-all hover:border-primary/40 hover:shadow-md"
+          >
+            <div>
+              <h2 class="font-serif text-lg font-semibold leading-snug text-foreground group-hover:text-primary">
+                {hromada.name}
+              </h2>
+              <p class="mt-1 text-sm text-muted-foreground">
+                {pluralUk(
+                  hromada.settlements.length,
+                  'населений пункт',
+                  'населені пункти',
+                  'населених пунктів',
+                )}
+              </p>
+            </div>
+            <div class="flex items-center justify-between border-t pt-3 text-xs">
+              <span class="rounded-md border bg-muted/60 px-2 py-0.5 font-mono text-muted-foreground">
+                {pluralUk(parishCount, 'парафія', 'парафії', 'парафій')}
+              </span>
+              <span class="inline-flex items-center gap-1 font-medium text-primary">
+                <span>Парафії</span>
+                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

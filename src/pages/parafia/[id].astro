@@ -1,0 +1,437 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HierarchyBreadcrumbs, {
+  type BreadcrumbItem,
+} from '@/components/HierarchyBreadcrumbs.astro';
+import AdditionalResources from '@/components/AdditionalResources.astro';
+import ReligionIcon from '@/components/icons/ReligionIcon.astro';
+import {
+  BOOK_CATEGORY_LABELS,
+  getAllParishes,
+  type BookCategoryKey,
+  type ParishDetail,
+} from '@/lib/data';
+import { getReligionMeta } from '@/lib/religion';
+import { resolveSiteUrl } from '@/lib/site';
+import { getHierarchyUrl, getParishUrl } from '@/lib/url';
+import { cn } from '@/lib/utils';
+
+export function getStaticPaths() {
+  return getAllParishes().map((parish) => ({
+    params: { id: parish.id },
+    props: { parish },
+  }));
+}
+
+interface Props {
+  parish: ParishDetail;
+}
+
+const { parish } = Astro.props;
+const religionMeta = getReligionMeta(parish.religion);
+const canonicalPath = getParishUrl(parish.id);
+const baseUrl = resolveSiteUrl(Astro.site);
+
+const CATEGORY_ORDER: BookCategoryKey[] = [
+  'births',
+  'marriages',
+  'deaths',
+  'parish_lists',
+  'marriage_inspections',
+  'divorces',
+];
+
+const bookCategories = CATEGORY_ORDER.map((key) => ({
+  key,
+  label: BOOK_CATEGORY_LABELS[key],
+  books: parish.books[key],
+  digitizedCount: parish.books[key].filter((b) => Boolean(b.url)).length,
+})).filter((c) => c.books.length > 0);
+
+const breadcrumbs: BreadcrumbItem[] = [];
+if (parish.location.regionName) {
+  breadcrumbs.push({
+    label: parish.location.regionName,
+    href: getHierarchyUrl(parish.location.regionName),
+  });
+  if (parish.location.districtName) {
+    breadcrumbs.push({
+      label: parish.location.districtName,
+      href: getHierarchyUrl(
+        parish.location.regionName,
+        parish.location.districtName,
+      ),
+    });
+    if (parish.location.hromadaName) {
+      breadcrumbs.push({
+        label: parish.location.hromadaName,
+        href: getHierarchyUrl(
+          parish.location.regionName,
+          parish.location.districtName,
+          parish.location.hromadaName,
+        ),
+      });
+    }
+  }
+}
+breadcrumbs.push({ label: parish.churchSettlement || parish.title });
+
+const descriptionParts = [
+  `Метричні книги парафії ${parish.title}.`,
+  parish.location.modernSettlement ? `Сучасний поділ: ${parish.location.modernSettlement}.` : '',
+  parish.digitizedBooksCount > 0
+    ? `Доступно ${parish.digitizedBooksCount} оцифрованих справ на сайті ДАРО.`
+    : '',
+]
+  .filter(Boolean)
+  .join(' ');
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Список парафій', item: `${baseUrl}/hierarchy/` },
+    ...breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: item.label,
+      item: item.href ? `${baseUrl}${item.href}` : `${baseUrl}${canonicalPath}`,
+    })),
+  ],
+};
+
+const historicalAdmin = [
+  parish.territory,
+  parish.povit ? `${parish.povit} повіт` : undefined,
+  parish.volost ? `${parish.volost} волость` : undefined,
+  parish.gmina ? `гміна ${parish.gmina}` : undefined,
+]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<BaseLayout
+  title={parish.title}
+  description={descriptionParts}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={breadcrumbJsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <HierarchyBreadcrumbs items={breadcrumbs} />
+
+    <!-- Parish Dossier Header -->
+    <header class="rounded-2xl border bg-card p-6 shadow-2xs sm:p-8">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class={cn(
+            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium',
+            religionMeta.badgeClass,
+          )}
+        >
+          <ReligionIcon religion={parish.religion} class="size-3.5" />
+          <span>{religionMeta.label}</span>
+        </span>
+        <span class="rounded-full border bg-muted/60 px-3 py-1 font-mono text-xs text-muted-foreground">
+          {parish.totalBooksCount} записів у каталозі
+        </span>
+        {parish.digitizedBooksCount > 0 && (
+          <span class="rounded-full border border-scan/30 bg-scan-surface px-3 py-1 font-mono text-xs font-medium text-scan-surface-fg">
+            {parish.digitizedBooksCount} оцифровано в ДАРО
+          </span>
+        )}
+      </div>
+
+      <h1 class="mt-4 font-serif text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+        {parish.title}
+      </h1>
+
+      {historicalAdmin && (
+        <p class="mt-2 text-sm text-muted-foreground">{historicalAdmin}</p>
+      )}
+
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        {parish.location.coordinates && (
+          <a
+            href={`/?focus=${encodeURIComponent(parish.id)}`}
+            class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-2xs transition-colors hover:bg-primary/90"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+              <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Показати на мапі</span>
+          </a>
+        )}
+        <a
+          href="#metric-books"
+          class="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          <span>До переліку книг</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Territorial Metadata -->
+    <section
+      aria-labelledby="territorial-heading"
+      class="mt-6 rounded-2xl border bg-card p-6 shadow-2xs"
+    >
+      <h2 id="territorial-heading" class="font-serif text-xl font-semibold tracking-tight">
+        Територіальна інформація
+      </h2>
+
+      <dl class="mt-4 grid gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-4">
+          {parish.churchSettlement && (
+            <div>
+              <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Центр парафії
+              </dt>
+              <dd class="mt-1 text-base font-medium text-foreground">
+                {parish.churchSettlement}
+              </dd>
+            </div>
+          )}
+
+          {parish.location.modernSettlement && (
+            <div>
+              <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Сучасний адміністративний поділ
+              </dt>
+              <dd class="mt-1 text-sm leading-relaxed text-foreground">
+                {parish.location.modernSettlement}
+              </dd>
+            </div>
+          )}
+
+          {parish.page && (
+            <div>
+              <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                Сторінка друкованого каталогу ДАРО
+              </dt>
+              <dd class="mt-1 font-mono text-sm text-muted-foreground">
+                стор. {parish.page}
+              </dd>
+            </div>
+          )}
+        </div>
+
+        <div>
+          <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            Населені пункти, що входили до парафії
+          </dt>
+          <dd class="mt-1 text-sm leading-relaxed text-foreground/90">
+            {parish.settlements || 'Інформація відсутня'}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Metric Books Catalog (Zero-JS static HTML + lightweight progressive filter) -->
+    {bookCategories.length > 0 && (
+      <section
+        id="metric-books"
+        aria-labelledby="books-heading"
+        class="mt-6 rounded-2xl border bg-card p-6 shadow-2xs"
+      >
+        <div class="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="books-heading" class="font-serif text-xl font-semibold tracking-tight">
+              Наявні метричні книги
+            </h2>
+            <p class="mt-1 text-sm text-muted-foreground">
+              Архівні шифри та прямі посилання на оцифровані PDF-справи фонду Р–740
+            </p>
+          </div>
+
+          {parish.digitizedBooksCount > 0 && (
+            <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border bg-background px-3 py-1.5 text-xs font-medium text-foreground">
+              <input
+                type="checkbox"
+                id="filter-digitized-only"
+                class="size-3.5 accent-primary"
+              />
+              <span>Лише онлайн-скани ({parish.digitizedBooksCount})</span>
+            </label>
+          )}
+        </div>
+
+        {/* Category Filter Chips (Progressive Enhancement) */}
+        {bookCategories.length > 1 && (
+          <div
+            role="tablist"
+            aria-label="Фільтр категорій метричних книг"
+            class="mt-4 flex flex-wrap gap-1.5"
+            id="book-category-tabs"
+          >
+            <button
+              type="button"
+              data-category-filter="all"
+              aria-pressed="true"
+              class="rounded-full border border-primary bg-primary px-3 py-1 text-xs font-medium text-primary-foreground transition-colors"
+            >
+              Усі ({parish.totalBooksCount})
+            </button>
+            {bookCategories.map((cat) => (
+              <button
+                type="button"
+                data-category-filter={cat.key}
+                aria-pressed="false"
+                class="rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {cat.label} ({cat.books.length})
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2" id="book-categories-grid">
+          {bookCategories.map((category) => (
+            <div
+              data-book-category={category.key}
+              class="cv-auto flex flex-col gap-3 rounded-xl border bg-background/60 p-4"
+            >
+              <div class="flex items-center justify-between gap-2 border-b pb-2.5">
+                <h3 class="font-serif text-base font-semibold text-foreground">
+                  {category.label}
+                </h3>
+                <div class="flex items-center gap-1.5 font-mono text-xs">
+                  <span class="rounded border bg-muted px-2 py-0.5 text-muted-foreground">
+                    {category.books.length}
+                  </span>
+                  {category.digitizedCount > 0 && (
+                    <span class="rounded border border-scan/30 bg-scan-surface px-2 py-0.5 text-scan-surface-fg">
+                      {category.digitizedCount} PDF
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <ul class="flex flex-col gap-2">
+                {category.books.map((book) => {
+                  const normalizedFond = book.fond.replace('–', '');
+                  const duckArchiveUrl = `https://inspector.duckarchive.com/archives/%D0%94%D0%90%D0%A0%D0%9E/${encodeURIComponent(normalizedFond)}/${encodeURIComponent(book.opys)}/${encodeURIComponent(book.book)}`;
+
+                  return (
+                    <li
+                      data-book-row
+                      data-digitized={book.url ? 'true' : 'false'}
+                      class={cn(
+                        'flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-colors',
+                        book.url
+                          ? 'border-scan/30 bg-scan-surface/35 hover:bg-scan-surface/60'
+                          : 'bg-card hover:bg-muted/50',
+                      )}
+                    >
+                      <div
+                        class="min-w-0 flex-1"
+                        title={book.scanTitle || `Фонд ${book.fond}, опис ${book.opys}, справа ${book.book}`}
+                      >
+                        <div class="font-medium text-sm text-foreground">
+                          {book.years}
+                        </div>
+                        <div class="mt-0.5 font-mono text-xs text-muted-foreground">
+                          Ф. {book.fond} · оп. {book.opys} · спр. {book.book}
+                        </div>
+                      </div>
+
+                      {book.url ? (
+                        <a
+                          href={book.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={book.scanTitle || 'Переглянути оцифрований PDF-скан на сайті ДАРО'}
+                          class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-scan px-2.5 py-1.5 text-xs font-medium text-scan-foreground shadow-2xs transition-opacity hover:opacity-90"
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+                            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                          <span>Скан PDF</span>
+                        </a>
+                      ) : (
+                        <a
+                          href={duckArchiveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Пошук справи на Качиному Інспекторі"
+                          class="inline-flex shrink-0 items-center gap-1 rounded-md border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.3-4.3" />
+                          </svg>
+                          <span class="hidden sm:inline">Перевірити</span>
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="mt-6">
+      <AdditionalResources
+        searchTerm={parish.churchSettlement}
+        showArchiveInfo={true}
+        religion={parish.religion}
+        romanCatholicData={parish.romanCatholicData}
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const tabsContainer = document.getElementById('book-category-tabs');
+  const digitizedCheckbox = document.getElementById('filter-digitized-only') as HTMLInputElement | null;
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-book-category]'));
+
+  let activeCategory = 'all';
+
+  function applyFilters() {
+    const onlyDigitized = Boolean(digitizedCheckbox?.checked);
+    for (const section of sections) {
+      const cat = section.dataset.bookCategory;
+      const matchesCat = activeCategory === 'all' || cat === activeCategory;
+      let visibleRows = 0;
+
+      const rows = section.querySelectorAll<HTMLElement>('[data-book-row]');
+      rows.forEach((row) => {
+        const showRow = !onlyDigitized || row.dataset.digitized === 'true';
+        row.hidden = !showRow;
+        if (showRow) visibleRows += 1;
+      });
+
+      section.hidden = !matchesCat || visibleRows === 0;
+    }
+  }
+
+  if (tabsContainer) {
+    const buttons = Array.from(
+      tabsContainer.querySelectorAll<HTMLButtonElement>('[data-category-filter]'),
+    );
+    tabsContainer.addEventListener('click', (event) => {
+      const target = (event.target as HTMLElement).closest<HTMLButtonElement>(
+        '[data-category-filter]',
+      );
+      if (!target) return;
+      activeCategory = target.dataset.categoryFilter || 'all';
+
+      buttons.forEach((btn) => {
+        const isCurrent = btn === target;
+        btn.setAttribute('aria-pressed', String(isCurrent));
+        btn.className = isCurrent
+          ? 'rounded-full border border-primary bg-primary px-3 py-1 text-xs font-medium text-primary-foreground transition-colors'
+          : 'rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground';
+      });
+      applyFilters();
+    });
+  }
+
+  digitizedCheckbox?.addEventListener('change', applyFilters);
+</script>

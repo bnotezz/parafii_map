@@ -1,0 +1,65 @@
+---
+import { siteConfig } from '@/lib/site';
+---
+
+<footer class="mt-auto border-t bg-card/60">
+  <div class="mx-auto max-w-screen-2xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <nav aria-label="Навігація в підвалі" class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href="/" class="text-muted-foreground transition-colors hover:text-foreground">
+          Головна мапа
+        </a>
+        <a href="/hierarchy/" class="text-muted-foreground transition-colors hover:text-foreground">
+          Список парафій
+        </a>
+        <a href="/search/" class="text-muted-foreground transition-colors hover:text-foreground">
+          Пошук
+        </a>
+        <a href="/about/" class="text-muted-foreground transition-colors hover:text-foreground">
+          Про проєкт
+        </a>
+        <a
+          href={siteConfig.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          GitHub
+        </a>
+      </nav>
+
+      <!-- Zero-React progressive email reveal to protect from bots -->
+      <div class="flex items-center gap-2 rounded-full border bg-background px-3.5 py-1.5 text-sm shadow-2xs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4 text-primary" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+        <button
+          type="button"
+          id="reveal-author-email"
+          class="font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Зв&apos;язатися з автором
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-6 border-t pt-5 text-center text-xs text-muted-foreground">
+      Каталог метричних книг Державного архіву Рівненської області (ДАРО) · Неофіційний відкритий дослідницький проєкт
+    </div>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('reveal-author-email');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const addr = ['bnotezz', '@', 'gmail', '.', 'com'].join('');
+      const link = document.createElement('a');
+      link.href = `mailto:${addr}`;
+      link.textContent = addr;
+      link.className = 'font-medium text-foreground underline-offset-4 hover:underline';
+      btn.replaceWith(link);
+    }, { once: true });
+  }
+</script>

@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* Archival Editorial Cartography — OKLCH semantic tokens */
+:root {
+  --background: oklch(0.985 0.005 85);
+  --foreground: oklch(0.19 0.015 255);
+  --card: oklch(0.998 0.002 85);
+  --card-foreground: oklch(0.19 0.015 255);
+  --popover: oklch(0.998 0.002 85);
+  --popover-foreground: oklch(0.19 0.015 255);
+  --primary: oklch(0.41 0.13 255);
+  --primary-foreground: oklch(0.985 0.004 85);
+  --secondary: oklch(0.945 0.009 85);
+  --secondary-foreground: oklch(0.24 0.02 255);
+  --muted: oklch(0.948 0.008 85);
+  --muted-foreground: oklch(0.46 0.016 255);
+  --accent: oklch(0.935 0.018 82);
+  --accent-foreground: oklch(0.24 0.02 255);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.985 0.004 85);
+  --border: oklch(0.885 0.012 85);
+  --input: oklch(0.885 0.012 85);
+  --ring: oklch(0.48 0.14 255);
+  --radius: 0.625rem;
+
+  /* Archival highlight tokens */
+  --scan: oklch(0.58 0.15 152);
+  --scan-foreground: oklch(0.985 0.004 152);
+  --scan-surface: oklch(0.94 0.032 152);
+  --scan-surface-fg: oklch(0.32 0.1 152);
+  --amber-accent: oklch(0.72 0.15 72);
+
+  /* Confession semantic tokens */
+  --religion-orthodox: oklch(0.68 0.16 70);
+  --religion-orthodox-fg: oklch(0.41 0.12 65);
+  --religion-catholic: oklch(0.57 0.2 25);
+  --religion-catholic-fg: oklch(0.44 0.17 25);
+  --religion-greek: oklch(0.56 0.15 235);
+  --religion-greek-fg: oklch(0.39 0.12 235);
+  --religion-judaism: oklch(0.52 0.18 260);
+  --religion-judaism-fg: oklch(0.38 0.15 260);
+  --religion-lutheran: oklch(0.52 0.14 148);
+  --religion-lutheran-fg: oklch(0.36 0.11 148);
+
+  --chart-1: oklch(0.68 0.16 70);
+  --chart-2: oklch(0.57 0.2 25);
+  --chart-3: oklch(0.52 0.18 260);
+  --chart-4: oklch(0.52 0.14 148);
+  --chart-5: oklch(0.56 0.15 235);
+
+  --sidebar: oklch(0.975 0.006 85);
+  --sidebar-foreground: oklch(0.19 0.015 255);
+  --sidebar-primary: oklch(0.41 0.13 255);
+  --sidebar-primary-foreground: oklch(0.985 0.004 85);
+  --sidebar-accent: oklch(0.94 0.012 85);
+  --sidebar-accent-foreground: oklch(0.24 0.02 255);
+  --sidebar-border: oklch(0.885 0.012 85);
+  --sidebar-ring: oklch(0.48 0.14 255);
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: oklch(0.155 0.012 255);
+  --foreground: oklch(0.95 0.006 85);
+  --card: oklch(0.195 0.014 255);
+  --card-foreground: oklch(0.95 0.006 85);
+  --popover: oklch(0.195 0.014 255);
+  --popover-foreground: oklch(0.95 0.006 85);
+  --primary: oklch(0.71 0.13 245);
+  --primary-foreground: oklch(0.14 0.015 255);
+  --secondary: oklch(0.245 0.016 255);
+  --secondary-foreground: oklch(0.94 0.006 85);
+  --muted: oklch(0.245 0.015 255);
+  --muted-foreground: oklch(0.71 0.014 255);
+  --accent: oklch(0.27 0.02 255);
+  --accent-foreground: oklch(0.95 0.006 85);
+  --destructive: oklch(0.64 0.2 25);
+  --destructive-foreground: oklch(0.98 0.004 85);
+  --border: oklch(0.295 0.016 255);
+  --input: oklch(0.295 0.016 255);
+  --ring: oklch(0.71 0.13 245);
+
+  --scan: oklch(0.7 0.15 152);
+  --scan-foreground: oklch(0.15 0.02 152);
+  --scan-surface: oklch(0.25 0.045 152);
+  --scan-surface-fg: oklch(0.84 0.11 152);
+  --amber-accent: oklch(0.78 0.14 75);
+
+  --religion-orthodox: oklch(0.76 0.15 75);
+  --religion-orthodox-fg: oklch(0.86 0.12 75);
+  --religion-catholic: oklch(0.68 0.18 25);
+  --religion-catholic-fg: oklch(0.82 0.13 25);
+  --religion-greek: oklch(0.7 0.14 232);
+  --religion-greek-fg: oklch(0.83 0.1 232);
+  --religion-judaism: oklch(0.69 0.16 260);
+  --religion-judaism-fg: oklch(0.82 0.12 260);
+  --religion-lutheran: oklch(0.68 0.14 148);
+  --religion-lutheran-fg: oklch(0.82 0.11 148);
+
+  --chart-1: oklch(0.76 0.15 75);
+  --chart-2: oklch(0.68 0.18 25);
+  --chart-3: oklch(0.69 0.16 260);
+  --chart-4: oklch(0.68 0.14 148);
+  --chart-5: oklch(0.7 0.14 232);
+
+  --sidebar: oklch(0.18 0.013 255);
+  --sidebar-foreground: oklch(0.95 0.006 85);
+  --sidebar-primary: oklch(0.71 0.13 245);
+  --sidebar-primary-foreground: oklch(0.14 0.015 255);
+  --sidebar-accent: oklch(0.25 0.018 255);
+  --sidebar-accent-foreground: oklch(0.95 0.006 85);
+  --sidebar-border: oklch(0.295 0.016 255);
+  --sidebar-ring: oklch(0.71 0.13 245);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-literata), Georgia, Cambria, serif;
+  --font-serif: var(--font-literata), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-scan: var(--scan);
+  --color-scan-foreground: var(--scan-foreground);
+  --color-scan-surface: var(--scan-surface);
+  --color-scan-surface-fg: var(--scan-surface-fg);
+  --color-amber-accent: var(--amber-accent);
+
+  --color-religion-orthodox: var(--religion-orthodox);
+  --color-religion-orthodox-fg: var(--religion-orthodox-fg);
+  --color-religion-catholic: var(--religion-catholic);
+  --color-religion-catholic-fg: var(--religion-catholic-fg);
+  --color-religion-greek: var(--religion-greek);
+  --color-religion-greek-fg: var(--religion-greek-fg);
+  --color-religion-judaism: var(--religion-judaism);
+  --color-religion-judaism-fg: var(--religion-judaism-fg);
+  --color-religion-lutheran: var(--religion-lutheran);
+  --color-religion-lutheran-fg: var(--religion-lutheran-fg);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Native Cross-Document View Transitions (MPA — 0 KB JS) */
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    @apply font-sans;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Performance: defer layout/paint for long parish & book grids */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+/* MapLibre GL controls styled with design-system OKLCH tokens */
+.maplibregl-ctrl-group {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 16px -4px oklch(0 0 0 / 0.14) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  color: var(--foreground) !important;
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border) !important;
+}
+
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.92);
+}
+
+.maplibregl-ctrl-attrib {
+  background: color-mix(in oklch, var(--card) 85%, transparent) !important;
+  color: var(--muted-foreground) !important;
+  backdrop-filter: blur(8px);
+  font-size: 11px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--foreground) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}

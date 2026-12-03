@@ -1,0 +1,162 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+import SiteHeader from '@/components/SiteHeader.astro';
+import SiteFooter from '@/components/SiteFooter.astro';
+import { resolveSiteUrl, siteConfig } from '@/lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  includeVerification?: boolean;
+  fullWidthMain?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  includeVerification = false,
+  fullWidthMain = false,
+  jsonLd,
+} = Astro.props;
+
+const baseUrl = resolveSiteUrl(Astro.site);
+const pageTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+const normalizedPath = canonicalPath.startsWith('/')
+  ? canonicalPath
+  : `/${canonicalPath}`;
+const canonicalUrl = `${baseUrl}${normalizedPath}`;
+const ogImageUrl = `${baseUrl}${siteConfig.ogImagePath}`;
+const gaId = import.meta.env.PUBLIC_GA_ID;
+
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang={siteConfig.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={siteConfig.keywords.join(', ')} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Icons & PWA -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f6f0" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181c26" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={siteConfig.shortName} />
+
+    {includeVerification && (
+      <>
+        <meta name="google-site-verification" content={siteConfig.verification.google} />
+        <meta name="msvalidate.01" content={siteConfig.verification.bing} />
+      </>
+    )}
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Astro 7 Self-Hosted Fonts (Latin + Cyrillic, zero external runtime calls) -->
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-literata" />
+    <Font cssVariable="--font-jetbrains-mono" />
+
+    <!-- Zero-FOUC Theme Initialization -->
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('daro-theme') || 'system';
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const resolved = stored === 'dark' || (stored === 'system' && prefersDark) ? 'dark' : 'light';
+          const root = document.documentElement;
+          root.classList.toggle('dark', resolved === 'dark');
+          root.dataset.theme = resolved;
+          const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (colorSchemeMeta) {
+            colorSchemeMeta.setAttribute('content', stored === 'system' ? 'light dark' : resolved);
+          }
+        } catch {
+          // Ignore storage access errors in restricted browsing contexts
+        }
+      })();
+    </script>
+
+    <!-- Progressive Enhancement: Speculation Rules API for instant MPA prefetch -->
+    <script type="speculationrules" is:inline>
+      {
+        "prefetch": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/search" } },
+                { "not": { "href_matches": "/search/*" } },
+                { "not": { "href_matches": "/data/*" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          gtag('js', new Date());
+          gtag('config', gaId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
+  </head>
+  <body class="min-h-dvh flex flex-col bg-background text-foreground">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:shadow-lg"
+    >
+      Перейти до основного вмісту
+    </a>
+
+    <SiteHeader currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class={fullWidthMain ? 'flex-1 flex flex-col' : 'flex-1'}>
+      <slot />
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>
