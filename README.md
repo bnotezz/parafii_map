@@ -49,7 +49,7 @@ https://rv.archives.gov.ua/dovidkovyj-aparat
 
 ## Запуск процесу обробки даних
 
-Для автоматизації всіх етапів обробки даних використовується скрипт `main.py`, який послідовно викликає всі необхідні процеси конвертації.
+Для автоматизації всіх етапів обробки даних використовується скрипт `scripts/master.py`, який послідовно викликає всі необхідні процеси конвертації.
 
 ## Візуалізація
 
@@ -66,12 +66,31 @@ https://rv.archives.gov.ua/dovidkovyj-aparat
 
 ---
 
-## Допоміжні команди
+## Автоматичний парсинг архівних даних (`scraper/`)
 
-Для автоматичного розгортання Cloudflare Worker (триггер на коміт) можна скористатися зручною npm-ціллю:
+Оновлення оцифрованих справ із сайту ДАРО (`data/fond_P720.json`) та JewArchive (`data/jewarchive.json`) виконується скриптом `scraper/scraper.ts` і запускається автоматично через GitHub Actions ([`.github/workflows/scrape.yml`](./.github/workflows/scrape.yml)) за розкладом (1-го та 15-го числа кожного місяця) або вручну (`workflow_dispatch`).
+
+### Локальний запуск та тестування
 
 ```sh
-npm run deploy:worker
+npm ci --prefix scraper
+npm test --prefix scraper
+npm run typecheck --prefix scraper
 ```
 
-Це виконає `wrangler deploy` у директорії `workers/daro-parser`, де знаходиться конфігурація для воркера. Якщо ваш CI виконує команди з кореня репозиторію, використовуйте саме цю ціль.
+Для запуску скрапера (потрібен `SCRAPE_DO_TOKEN` для обходу Cloudflare на `rv.archives.gov.ua`):
+
+```sh
+SCRAPE_DO_TOKEN=your_token npm start --prefix scraper
+```
+
+### Як працює обхід захисту та моніторинг
+
+- Спочатку виконується прямий HTTP-запит із таймаутом.
+- За наявності Cloudflare-захисту (`403` / challenge) скрапер перемикається на `https://api.scrape.do/` у режимі WAF bypass (без зайвого `render=true`, з `timeout=90000` і `retryTimeout=45000`), а при блокуванні або рекомендації API автоматично підвищує запит до `super=true` (резидентні/мобільні проксі).
+- Секретні змінні середовища: `SCRAPE_DO_TOKEN` та `HEALTHCHECKS_ID` (у налаштуваннях GitHub Secrets). Токени автоматично маскуються у логах та `error.log`.
+
+## Правила для AI-агентів
+
+Обов’язковий чекліст перевірок (залежності, тести, документація, security-перевірки, перевірка витоків токенів) та вимоги до створення гілок і PR описано у [AGENTS.md](./AGENTS.md).
+

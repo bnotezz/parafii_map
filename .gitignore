@@ -429,3 +429,7 @@ yarn-error.log*
 next-env.d.ts
 /public/data
 public/sitemap.xml
+
+# scraper artifacts
+scraper/dist/
+scraper/summary.txt
