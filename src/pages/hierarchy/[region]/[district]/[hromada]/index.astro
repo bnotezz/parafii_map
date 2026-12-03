@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HierarchyBreadcrumbs from '@/components/HierarchyBreadcrumbs.astro';
+import ParishCard from '@/components/ParishCard.astro';
+import AdditionalResources from '@/components/AdditionalResources.astro';
+import {
+  getHierarchyTree,
+  getParishById,
+  toParishSummary,
+  type ParishSummary,
+} from '@/lib/data';
+import type { TreeDistrict, TreeHromada, TreeRegion } from '@/lib/schemas';
+import { pluralUk } from '@/lib/format';
+import { resolveSiteUrl } from '@/lib/site';
+import { getHierarchyUrl, normalizeForUrl } from '@/lib/url';
+
+export function getStaticPaths() {
+  const tree = getHierarchyTree();
+  const paths: Array<{
+    params: { region: string; district: string; hromada: string };
+    props: { region: TreeRegion; district: TreeDistrict; hromada: TreeHromada };
+  }> = [];
+
+  for (const region of tree) {
+    if (region.name.includes('Інші')) continue;
+    for (const district of region.districts) {
+      for (const hromada of district.hromadas) {
+        paths.push({
+          params: {
+            region: normalizeForUrl(region.name),
+            district: normalizeForUrl(district.name),
+            hromada: normalizeForUrl(hromada.name),
+          },
+          props: { region, district, hromada },
+        });
+      }
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  region: TreeRegion;
+  district: TreeDistrict;
+  hromada: TreeHromada;
+}
+
+const { region, district, hromada } = Astro.props;
+
+const parishes: ParishSummary[] = [];
+for (const settlement of hromada.settlements) {
+  for (const item of settlement.parafii) {
+    const detail = getParishById(item.id);
+    if (detail) {
+      parishes.push(toParishSummary(detail));
+    }
+  }
+}
+parishes.sort((a, b) => a.title.localeCompare(b.title, 'uk'));
+
+const regionUrl = getHierarchyUrl(region.name);
+const districtUrl = getHierarchyUrl(region.name, district.name);
+const canonicalPath = getHierarchyUrl(region.name, district.name, hromada.name);
+const baseUrl = resolveSiteUrl(Astro.site);
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Список парафій', item: `${baseUrl}/hierarchy/` },
+    { '@type': 'ListItem', position: 2, name: region.name, item: `${baseUrl}${regionUrl}` },
+    { '@type': 'ListItem', position: 3, name: district.name, item: `${baseUrl}${districtUrl}` },
+    { '@type': 'ListItem', position: 4, name: hromada.name, item: `${baseUrl}${canonicalPath}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Метричні книги — ${hromada.name}, ${district.name}, ${region.name}`}
+  description={`Перегляд метричних книг громади ${hromada.name} (${district.name}, ${region.name}) з архіву ДАРО`}
+  canonicalPath={canonicalPath}
+  jsonLd={breadcrumbJsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <HierarchyBreadcrumbs
+      items={[
+        { label: region.name, href: regionUrl },
+        { label: district.name, href: districtUrl },
+        { label: hromada.name },
+      ]}
+    />
+
+    <header class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+          {hromada.name}
+        </h1>
+        <p class="mt-1 text-base text-muted-foreground">
+          {district.name}, {region.name} · {pluralUk(parishes.length, 'парафія', 'парафії', 'парафій')}
+        </p>
+      </div>
+      <a
+        href={districtUrl}
+        class="inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        <span aria-hidden="true">←</span>
+        <span>До громад району</span>
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {parishes.map((parish) => (
+        <ParishCard parish={parish} />
+      ))}
+    </div>
+
+    <div class="mt-10">
+      <AdditionalResources showArchiveInfo={true} />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,4 @@
+# Legacy sitemap endpoints preserved as permanent redirects
+/sitemap.xml /sitemap-index.xml 301
+/sitemap.txt /sitemap-index.xml 301
+/sitemap01.txt /sitemap-index.xml 301

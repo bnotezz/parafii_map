@@ -404,12 +404,10 @@ data/duplicates.json
 # dependencies
 /node_modules
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# Astro & Cloudflare Workers
+/.astro/
+/dist/
+/.wrangler/
 
 # debug
 npm-debug.log*
@@ -421,15 +419,10 @@ yarn-error.log*
 .env*
 .dev.vars
 
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
-next-env.d.ts
-/public/data
-public/sitemap.xml
 
 # scraper artifacts
 scraper/dist/
 scraper/summary.txt
+scraper/error.log

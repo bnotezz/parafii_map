@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HierarchyBreadcrumbs from '@/components/HierarchyBreadcrumbs.astro';
+import ParishCard from '@/components/ParishCard.astro';
+import AdditionalResources from '@/components/AdditionalResources.astro';
+import { getOthersParishes } from '@/lib/data';
+import { pluralUk } from '@/lib/format';
+import { resolveSiteUrl } from '@/lib/site';
+
+const parishes = getOthersParishes();
+const baseUrl = resolveSiteUrl(Astro.site);
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Список парафій', item: `${baseUrl}/hierarchy/` },
+    { '@type': 'ListItem', position: 2, name: 'Інші', item: `${baseUrl}/hierarchy/others/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Інші регіони"
+  description="Перегляд метричних книг парафій з інших регіонів у фондах Державного архіву Рівненської області (ДАРО)"
+  canonicalPath="/hierarchy/others/"
+  jsonLd={breadcrumbJsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <HierarchyBreadcrumbs items={[{ label: 'Інші' }]} />
+
+    <header class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+          Інші регіони
+        </h1>
+        <p class="mt-1 text-base text-muted-foreground">
+          Парафії поза межами основних областей · {pluralUk(parishes.length, 'парафія', 'парафії', 'парафій')}
+        </p>
+      </div>
+      <a
+        href="/hierarchy/"
+        class="inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Усі області</span>
+      </a>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {parishes.map((parish) => (
+        <ParishCard parish={parish} />
+      ))}
+    </div>
+
+    <div class="mt-10">
+      <AdditionalResources showArchiveInfo={true} />
+    </div>
+  </div>
+</BaseLayout>

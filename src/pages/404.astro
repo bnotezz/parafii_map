@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Сторінку не знайдено"
+  description="Запитувана сторінка відсутня в каталозі метричних книг ДАРО"
+  canonicalPath="/404/"
+>
+  <div class="mx-auto flex max-w-xl flex-col items-center justify-center gap-5 px-4 py-24 text-center">
+    <span class="rounded-full border bg-muted px-3.5 py-1 font-mono text-xs font-semibold text-muted-foreground">
+      Помилка 404
+    </span>
+    <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+      Сторінку не знайдено
+    </h1>
+    <p class="text-base text-muted-foreground">
+      Можливо, посилання застаріло або такої парафії немає в каталозі. Спробуйте знайти
+      потрібний населений пункт на карті або через пошук.
+    </p>
+    <div class="mt-2 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <span>На головну мапу</span>
+      </a>
+      <a
+        href="/search/"
+        class="inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        <span>Пошук парафій</span>
+      </a>
+      <a
+        href="/hierarchy/"
+        class="inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        <span>Список областей</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>
