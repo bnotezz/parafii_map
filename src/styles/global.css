@@ -4,123 +4,131 @@
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
-/* Archival Editorial Cartography — OKLCH semantic tokens */
+/* Modern Cartographic Atlas — Ink-Graphite Neutral Ramp + Brand Indigo (#5A34DD) & Gold (#FFCC00) */
 :root {
-  --background: oklch(0.985 0.005 85);
-  --foreground: oklch(0.19 0.015 255);
-  --card: oklch(0.998 0.002 85);
-  --card-foreground: oklch(0.19 0.015 255);
-  --popover: oklch(0.998 0.002 85);
-  --popover-foreground: oklch(0.19 0.015 255);
-  --primary: oklch(0.41 0.13 255);
-  --primary-foreground: oklch(0.985 0.004 85);
-  --secondary: oklch(0.945 0.009 85);
-  --secondary-foreground: oklch(0.24 0.02 255);
-  --muted: oklch(0.948 0.008 85);
-  --muted-foreground: oklch(0.46 0.016 255);
-  --accent: oklch(0.935 0.018 82);
-  --accent-foreground: oklch(0.24 0.02 255);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --background: oklch(0.976 0.004 264);
+  --foreground: oklch(0.175 0.018 265);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.175 0.018 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.175 0.018 265);
+
+  /* Brand royal indigo harmonized with public/icon.svg (#5A34DD / #A366E5) */
+  --primary: oklch(0.49 0.22 276);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.944 0.008 266);
+  --secondary-foreground: oklch(0.22 0.02 265);
+  --muted: oklch(0.948 0.007 266);
+  --muted-foreground: oklch(0.46 0.018 265);
+  --accent: oklch(0.938 0.014 274);
+  --accent-foreground: oklch(0.22 0.025 270);
   --destructive: oklch(0.55 0.21 25);
-  --destructive-foreground: oklch(0.985 0.004 85);
-  --border: oklch(0.885 0.012 85);
-  --input: oklch(0.885 0.012 85);
-  --ring: oklch(0.48 0.14 255);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  /* Quiet hairline borders (~9% of primary ink) */
+  --border: oklch(0.175 0.018 265 / 0.095);
+  --input: oklch(0.175 0.018 265 / 0.13);
+  --ring: oklch(0.53 0.21 276);
   --radius: 0.625rem;
 
-  /* Archival highlight tokens */
-  --scan: oklch(0.58 0.15 152);
-  --scan-foreground: oklch(0.985 0.004 152);
-  --scan-surface: oklch(0.94 0.032 152);
-  --scan-surface-fg: oklch(0.32 0.1 152);
-  --amber-accent: oklch(0.72 0.15 72);
+  /* Signature beacon gold from icon.svg (#FFCC00) */
+  --brand-gold: oklch(0.855 0.175 91);
 
-  /* Confession semantic tokens */
-  --religion-orthodox: oklch(0.68 0.16 70);
-  --religion-orthodox-fg: oklch(0.41 0.12 65);
-  --religion-catholic: oklch(0.57 0.2 25);
-  --religion-catholic-fg: oklch(0.44 0.17 25);
-  --religion-greek: oklch(0.56 0.15 235);
-  --religion-greek-fg: oklch(0.39 0.12 235);
-  --religion-judaism: oklch(0.52 0.18 260);
-  --religion-judaism-fg: oklch(0.38 0.15 260);
-  --religion-lutheran: oklch(0.52 0.14 148);
-  --religion-lutheran-fg: oklch(0.36 0.11 148);
+  /* Semantic scan status tokens (for PDF links/badges only) */
+  --scan: oklch(0.52 0.145 152);
+  --scan-foreground: oklch(0.99 0 0);
+  --scan-surface: oklch(0.945 0.028 152);
+  --scan-surface-fg: oklch(0.32 0.095 152);
 
-  --chart-1: oklch(0.68 0.16 70);
-  --chart-2: oklch(0.57 0.2 25);
-  --chart-3: oklch(0.52 0.18 260);
-  --chart-4: oklch(0.52 0.14 148);
-  --chart-5: oklch(0.56 0.15 235);
+  /* Authentic confession tokens matched to public/icons/r_*.png markers */
+  --religion-orthodox: oklch(0.76 0.165 86);
+  --religion-orthodox-fg: oklch(0.43 0.115 74);
+  --religion-catholic: oklch(0.53 0.21 22);
+  --religion-catholic-fg: oklch(0.44 0.18 22);
+  --religion-greek: oklch(0.59 0.19 250);
+  --religion-greek-fg: oklch(0.41 0.15 250);
+  --religion-judaism: oklch(0.41 0.16 262);
+  --religion-judaism-fg: oklch(0.35 0.14 262);
+  --religion-lutheran: oklch(0.52 0.15 145);
+  --religion-lutheran-fg: oklch(0.36 0.12 145);
 
-  --sidebar: oklch(0.975 0.006 85);
-  --sidebar-foreground: oklch(0.19 0.015 255);
-  --sidebar-primary: oklch(0.41 0.13 255);
-  --sidebar-primary-foreground: oklch(0.985 0.004 85);
-  --sidebar-accent: oklch(0.94 0.012 85);
-  --sidebar-accent-foreground: oklch(0.24 0.02 255);
-  --sidebar-border: oklch(0.885 0.012 85);
-  --sidebar-ring: oklch(0.48 0.14 255);
+  --chart-1: var(--religion-orthodox);
+  --chart-2: var(--religion-catholic);
+  --chart-3: var(--religion-judaism);
+  --chart-4: var(--religion-lutheran);
+  --chart-5: var(--religion-greek);
+
+  --sidebar: oklch(0.99 0.002 264);
+  --sidebar-foreground: oklch(0.175 0.018 265);
+  --sidebar-primary: oklch(0.49 0.22 276);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.944 0.008 266);
+  --sidebar-accent-foreground: oklch(0.22 0.02 265);
+  --sidebar-border: oklch(0.175 0.018 265 / 0.095);
+  --sidebar-ring: oklch(0.53 0.21 276);
 }
 
 .dark,
 [data-theme="dark"] {
-  --background: oklch(0.155 0.012 255);
-  --foreground: oklch(0.95 0.006 85);
-  --card: oklch(0.195 0.014 255);
-  --card-foreground: oklch(0.95 0.006 85);
-  --popover: oklch(0.195 0.014 255);
-  --popover-foreground: oklch(0.95 0.006 85);
-  --primary: oklch(0.71 0.13 245);
-  --primary-foreground: oklch(0.14 0.015 255);
-  --secondary: oklch(0.245 0.016 255);
-  --secondary-foreground: oklch(0.94 0.006 85);
-  --muted: oklch(0.245 0.015 255);
-  --muted-foreground: oklch(0.71 0.014 255);
-  --accent: oklch(0.27 0.02 255);
-  --accent-foreground: oklch(0.95 0.006 85);
+  --background: oklch(0.145 0.012 268);
+  --foreground: oklch(0.95 0.006 264);
+  --card: oklch(0.182 0.014 268);
+  --card-foreground: oklch(0.95 0.006 264);
+  --popover: oklch(0.195 0.015 268);
+  --popover-foreground: oklch(0.95 0.006 264);
+
+  --primary: oklch(0.69 0.185 278);
+  --primary-foreground: oklch(0.13 0.02 272);
+
+  --secondary: oklch(0.23 0.016 268);
+  --secondary-foreground: oklch(0.93 0.008 264);
+  --muted: oklch(0.225 0.015 268);
+  --muted-foreground: oklch(0.69 0.015 265);
+  --accent: oklch(0.255 0.024 274);
+  --accent-foreground: oklch(0.95 0.006 264);
   --destructive: oklch(0.64 0.2 25);
-  --destructive-foreground: oklch(0.98 0.004 85);
-  --border: oklch(0.295 0.016 255);
-  --input: oklch(0.295 0.016 255);
-  --ring: oklch(0.71 0.13 245);
+  --destructive-foreground: oklch(0.99 0 0);
 
-  --scan: oklch(0.7 0.15 152);
-  --scan-foreground: oklch(0.15 0.02 152);
-  --scan-surface: oklch(0.25 0.045 152);
+  /* Quiet hairline borders (~9% of primary text) */
+  --border: oklch(0.95 0.006 264 / 0.095);
+  --input: oklch(0.95 0.006 264 / 0.14);
+  --ring: oklch(0.69 0.185 278);
+
+  --brand-gold: oklch(0.855 0.175 91);
+
+  --scan: oklch(0.71 0.145 152);
+  --scan-foreground: oklch(0.14 0.02 152);
+  --scan-surface: oklch(0.24 0.04 152);
   --scan-surface-fg: oklch(0.84 0.11 152);
-  --amber-accent: oklch(0.78 0.14 75);
 
-  --religion-orthodox: oklch(0.76 0.15 75);
-  --religion-orthodox-fg: oklch(0.86 0.12 75);
-  --religion-catholic: oklch(0.68 0.18 25);
-  --religion-catholic-fg: oklch(0.82 0.13 25);
-  --religion-greek: oklch(0.7 0.14 232);
-  --religion-greek-fg: oklch(0.83 0.1 232);
-  --religion-judaism: oklch(0.69 0.16 260);
-  --religion-judaism-fg: oklch(0.82 0.12 260);
-  --religion-lutheran: oklch(0.68 0.14 148);
-  --religion-lutheran-fg: oklch(0.82 0.11 148);
+  --religion-orthodox: oklch(0.82 0.155 86);
+  --religion-orthodox-fg: oklch(0.87 0.125 86);
+  --religion-catholic: oklch(0.67 0.19 22);
+  --religion-catholic-fg: oklch(0.82 0.13 22);
+  --religion-greek: oklch(0.72 0.16 250);
+  --religion-greek-fg: oklch(0.83 0.11 250);
+  --religion-judaism: oklch(0.68 0.16 262);
+  --religion-judaism-fg: oklch(0.82 0.12 262);
+  --religion-lutheran: oklch(0.69 0.145 145);
+  --religion-lutheran-fg: oklch(0.82 0.11 145);
 
-  --chart-1: oklch(0.76 0.15 75);
-  --chart-2: oklch(0.68 0.18 25);
-  --chart-3: oklch(0.69 0.16 260);
-  --chart-4: oklch(0.68 0.14 148);
-  --chart-5: oklch(0.7 0.14 232);
-
-  --sidebar: oklch(0.18 0.013 255);
-  --sidebar-foreground: oklch(0.95 0.006 85);
-  --sidebar-primary: oklch(0.71 0.13 245);
-  --sidebar-primary-foreground: oklch(0.14 0.015 255);
-  --sidebar-accent: oklch(0.25 0.018 255);
-  --sidebar-accent-foreground: oklch(0.95 0.006 85);
-  --sidebar-border: oklch(0.295 0.016 255);
-  --sidebar-ring: oklch(0.71 0.13 245);
+  --sidebar: oklch(0.165 0.013 268);
+  --sidebar-foreground: oklch(0.95 0.006 264);
+  --sidebar-primary: oklch(0.69 0.185 278);
+  --sidebar-primary-foreground: oklch(0.13 0.02 272);
+  --sidebar-accent: oklch(0.23 0.016 268);
+  --sidebar-accent-foreground: oklch(0.95 0.006 264);
+  --sidebar-border: oklch(0.95 0.006 264 / 0.095);
+  --sidebar-ring: oklch(0.69 0.185 278);
 }
 
 @theme inline {
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-literata), Georgia, Cambria, serif;
-  --font-serif: var(--font-literata), Georgia, Cambria, serif;
+  --font-heading: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
@@ -143,11 +151,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-brand-gold: var(--brand-gold);
   --color-scan: var(--scan);
   --color-scan-foreground: var(--scan-foreground);
   --color-scan-surface: var(--scan-surface);
   --color-scan-surface-fg: var(--scan-surface-fg);
-  --color-amber-accent: var(--amber-accent);
 
   --color-religion-orthodox: var(--religion-orthodox);
   --color-religion-orthodox-fg: var(--religion-orthodox-fg);
@@ -179,9 +187,9 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-3xl: calc(var(--radius) * 2.0);
+  --radius-4xl: calc(var(--radius) * 2.4);
 }
 
 /* Native Cross-Document View Transitions (MPA — 0 KB JS) */
@@ -192,6 +200,7 @@
 @layer base {
   html {
     color-scheme: light dark;
+    accent-color: var(--primary);
     scroll-behavior: smooth;
     @apply font-sans;
   }
@@ -208,6 +217,7 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-heading);
     text-wrap: balance;
   }
 
@@ -227,13 +237,34 @@
   contain-intrinsic-size: auto 220px;
 }
 
-/* MapLibre GL controls styled with design-system OKLCH tokens */
+/* Subtle surface elevation tuned per theme (unslop Depth pass) */
+.surface-panel {
+  box-shadow: 0 1px 2px rgba(17, 19, 29, 0.04), 0 8px 24px rgba(17, 19, 29, 0.04);
+}
+
+.dark .surface-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.surface-floating {
+  box-shadow: 0 1px 2px rgba(17, 19, 29, 0.06), 0 8px 24px rgba(17, 19, 29, 0.09);
+}
+
+.dark .surface-floating {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* MapLibre GL controls styled with design-system tokens */
 .maplibregl-ctrl-group {
   background: var(--card) !important;
   border: 1px solid var(--border) !important;
   border-radius: var(--radius) !important;
-  box-shadow: 0 4px 16px -4px oklch(0 0 0 / 0.14) !important;
+  box-shadow: 0 2px 10px rgba(17, 19, 29, 0.08) !important;
   overflow: hidden;
+}
+
+.dark .maplibregl-ctrl-group {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.35) !important;
 }
 
 .maplibregl-ctrl-group button {
@@ -251,7 +282,7 @@
 }
 
 .maplibregl-ctrl-attrib {
-  background: color-mix(in oklch, var(--card) 85%, transparent) !important;
+  background: color-mix(in oklab, var(--card) 86%, transparent) !important;
   color: var(--muted-foreground) !important;
   backdrop-filter: blur(8px);
   font-size: 11px !important;
@@ -259,6 +290,25 @@
 
 .maplibregl-ctrl-attrib a {
   color: var(--foreground) !important;
+}
+
+/* MapLibre hover tooltip styled with design tokens */
+.maplibregl-popup.daro-map-tooltip .maplibregl-popup-content {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 6px 18px rgba(17, 19, 29, 0.14);
+}
+
+.maplibregl-popup.daro-map-tooltip .maplibregl-popup-tip {
+  border-top-color: var(--popover);
+  border-bottom-color: var(--popover);
 }
 
 @media (prefers-reduced-motion: reduce) {

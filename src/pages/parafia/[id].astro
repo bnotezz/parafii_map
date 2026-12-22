@@ -4,7 +4,6 @@ import HierarchyBreadcrumbs, {
   type BreadcrumbItem,
 } from '@/components/HierarchyBreadcrumbs.astro';
 import AdditionalResources from '@/components/AdditionalResources.astro';
-import ReligionIcon from '@/components/icons/ReligionIcon.astro';
 import {
   BOOK_CATEGORY_LABELS,
   getAllParishes,
@@ -121,28 +120,34 @@ const historicalAdmin = [
     <HierarchyBreadcrumbs items={breadcrumbs} />
 
     <!-- Parish Dossier Header -->
-    <header class="rounded-2xl border bg-card p-6 shadow-2xs sm:p-8">
-      <div class="flex flex-wrap items-center gap-2">
+    <header class="surface-panel rounded-2xl border bg-card p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 tabular-nums">
         <span
           class={cn(
-            'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium',
+            'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium',
             religionMeta.badgeClass,
           )}
         >
-          <ReligionIcon religion={parish.religion} class="size-3.5" />
+          <img
+            src={religionMeta.markerIcon}
+            alt=""
+            width="12"
+            height="18"
+            class="h-4.5 w-auto object-contain"
+          />
           <span>{religionMeta.label}</span>
         </span>
-        <span class="rounded-full border bg-muted/60 px-3 py-1 font-mono text-xs text-muted-foreground">
+        <span class="rounded-md border bg-secondary/60 px-2.5 py-1 font-mono text-xs text-muted-foreground">
           {parish.totalBooksCount} записів у каталозі
         </span>
         {parish.digitizedBooksCount > 0 && (
-          <span class="rounded-full border border-scan/30 bg-scan-surface px-3 py-1 font-mono text-xs font-medium text-scan-surface-fg">
-            {parish.digitizedBooksCount} оцифровано в ДАРО
+          <span class="rounded-md border border-scan/25 bg-scan-surface px-2.5 py-1 font-mono text-xs font-medium text-scan-surface-fg">
+            {parish.digitizedBooksCount} PDF у ДАРО
           </span>
         )}
       </div>
 
-      <h1 class="mt-4 font-serif text-2xl font-bold leading-snug tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+      <h1 class="mt-4 font-heading text-2xl font-semibold leading-snug tracking-tight text-foreground sm:text-3xl lg:text-4xl">
         {parish.title}
       </h1>
 
@@ -154,9 +159,9 @@ const historicalAdmin = [
         {parish.location.coordinates && (
           <a
             href={`/?focus=${encodeURIComponent(parish.id)}`}
-            class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-2xs transition-colors hover:bg-primary/90"
+            class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors duration-150 hover:bg-primary/90"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
               <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
               <circle cx="12" cy="10" r="3" />
             </svg>
@@ -165,7 +170,7 @@ const historicalAdmin = [
         )}
         <a
           href="#metric-books"
-          class="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          class="inline-flex h-10 items-center gap-2 rounded-lg border bg-card px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
         >
           <span>До переліку книг</span>
         </a>
@@ -175,9 +180,9 @@ const historicalAdmin = [
     <!-- Territorial Metadata -->
     <section
       aria-labelledby="territorial-heading"
-      class="mt-6 rounded-2xl border bg-card p-6 shadow-2xs"
+      class="surface-panel mt-6 rounded-2xl border bg-card p-6"
     >
-      <h2 id="territorial-heading" class="font-serif text-xl font-semibold tracking-tight">
+      <h2 id="territorial-heading" class="font-heading text-lg font-medium tracking-tight">
         Територіальна інформація
       </h2>
 
@@ -185,7 +190,7 @@ const historicalAdmin = [
         <div class="flex flex-col gap-4">
           {parish.churchSettlement && (
             <div>
-              <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <dt class="text-xs font-medium text-muted-foreground">
                 Центр парафії
               </dt>
               <dd class="mt-1 text-base font-medium text-foreground">
@@ -196,7 +201,7 @@ const historicalAdmin = [
 
           {parish.location.modernSettlement && (
             <div>
-              <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <dt class="text-xs font-medium text-muted-foreground">
                 Сучасний адміністративний поділ
               </dt>
               <dd class="mt-1 text-sm leading-relaxed text-foreground">
@@ -207,10 +212,10 @@ const historicalAdmin = [
 
           {parish.page && (
             <div>
-              <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <dt class="text-xs font-medium text-muted-foreground">
                 Сторінка друкованого каталогу ДАРО
               </dt>
-              <dd class="mt-1 font-mono text-sm text-muted-foreground">
+              <dd class="mt-1 font-mono text-sm tabular-nums text-muted-foreground">
                 стор. {parish.page}
               </dd>
             </div>
@@ -218,7 +223,7 @@ const historicalAdmin = [
         </div>
 
         <div>
-          <dt class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          <dt class="text-xs font-medium text-muted-foreground">
             Населені пункти, що входили до парафії
           </dt>
           <dd class="mt-1 text-sm leading-relaxed text-foreground/90">
@@ -233,11 +238,11 @@ const historicalAdmin = [
       <section
         id="metric-books"
         aria-labelledby="books-heading"
-        class="mt-6 rounded-2xl border bg-card p-6 shadow-2xs"
+        class="surface-panel mt-6 rounded-2xl border bg-card p-6"
       >
         <div class="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 id="books-heading" class="font-serif text-xl font-semibold tracking-tight">
+            <h2 id="books-heading" class="font-heading text-lg font-medium tracking-tight">
               Наявні метричні книги
             </h2>
             <p class="mt-1 text-sm text-muted-foreground">
@@ -246,13 +251,13 @@ const historicalAdmin = [
           </div>
 
           {parish.digitizedBooksCount > 0 && (
-            <label class="inline-flex cursor-pointer items-center gap-2 rounded-full border bg-background px-3 py-1.5 text-xs font-medium text-foreground">
+            <label class="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border bg-background px-3 text-xs font-medium text-foreground">
               <input
                 type="checkbox"
                 id="filter-digitized-only"
                 class="size-3.5 accent-primary"
               />
-              <span>Лише онлайн-скани ({parish.digitizedBooksCount})</span>
+              <span class="tabular-nums">Лише онлайн-скани ({parish.digitizedBooksCount})</span>
             </label>
           )}
         </div>
@@ -262,14 +267,14 @@ const historicalAdmin = [
           <div
             role="tablist"
             aria-label="Фільтр категорій метричних книг"
-            class="mt-4 flex flex-wrap gap-1.5"
+            class="mt-4 flex flex-wrap gap-1.5 tabular-nums"
             id="book-category-tabs"
           >
             <button
               type="button"
               data-category-filter="all"
               aria-pressed="true"
-              class="rounded-full border border-primary bg-primary px-3 py-1 text-xs font-medium text-primary-foreground transition-colors"
+              class="rounded-lg border border-primary bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors duration-150"
             >
               Усі ({parish.totalBooksCount})
             </button>
@@ -278,7 +283,7 @@ const historicalAdmin = [
                 type="button"
                 data-category-filter={cat.key}
                 aria-pressed="false"
-                class="rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                class="rounded-lg border bg-background px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground"
               >
                 {cat.label} ({cat.books.length})
               </button>
@@ -290,18 +295,18 @@ const historicalAdmin = [
           {bookCategories.map((category) => (
             <div
               data-book-category={category.key}
-              class="cv-auto flex flex-col gap-3 rounded-xl border bg-background/60 p-4"
+              class="cv-auto flex flex-col gap-3 rounded-xl border bg-background/70 p-4"
             >
               <div class="flex items-center justify-between gap-2 border-b pb-2.5">
-                <h3 class="font-serif text-base font-semibold text-foreground">
+                <h3 class="font-heading text-base font-medium text-foreground">
                   {category.label}
                 </h3>
-                <div class="flex items-center gap-1.5 font-mono text-xs">
-                  <span class="rounded border bg-muted px-2 py-0.5 text-muted-foreground">
+                <div class="flex items-center gap-1.5 font-mono text-xs tabular-nums">
+                  <span class="rounded-md border bg-secondary/70 px-2 py-0.5 text-muted-foreground">
                     {category.books.length}
                   </span>
                   {category.digitizedCount > 0 && (
-                    <span class="rounded border border-scan/30 bg-scan-surface px-2 py-0.5 text-scan-surface-fg">
+                    <span class="rounded-md border border-scan/25 bg-scan-surface px-2 py-0.5 text-scan-surface-fg">
                       {category.digitizedCount} PDF
                     </span>
                   )}
@@ -318,17 +323,17 @@ const historicalAdmin = [
                       data-book-row
                       data-digitized={book.url ? 'true' : 'false'}
                       class={cn(
-                        'flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-colors',
+                        'flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-colors duration-150',
                         book.url
-                          ? 'border-scan/30 bg-scan-surface/35 hover:bg-scan-surface/60'
-                          : 'bg-card hover:bg-muted/50',
+                          ? 'border-scan/25 bg-scan-surface/35 hover:bg-scan-surface/60'
+                          : 'bg-card hover:bg-secondary/50',
                       )}
                     >
                       <div
-                        class="min-w-0 flex-1"
+                        class="min-w-0 flex-1 tabular-nums"
                         title={book.scanTitle || `Фонд ${book.fond}, опис ${book.opys}, справа ${book.book}`}
                       >
-                        <div class="font-medium text-sm text-foreground">
+                        <div class="text-sm font-medium text-foreground">
                           {book.years}
                         </div>
                         <div class="mt-0.5 font-mono text-xs text-muted-foreground">
@@ -342,9 +347,9 @@ const historicalAdmin = [
                           target="_blank"
                           rel="noopener noreferrer"
                           title={book.scanTitle || 'Переглянути оцифрований PDF-скан на сайті ДАРО'}
-                          class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-scan px-2.5 py-1.5 text-xs font-medium text-scan-foreground shadow-2xs transition-opacity hover:opacity-90"
+                          class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-scan px-2.5 py-1.5 text-xs font-medium text-scan-foreground transition-opacity duration-150 hover:opacity-90"
                         >
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
                             <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
                             <circle cx="12" cy="12" r="3" />
                           </svg>
@@ -356,9 +361,9 @@ const historicalAdmin = [
                           target="_blank"
                           rel="noopener noreferrer"
                           title="Пошук справи на Качиному Інспекторі"
-                          class="inline-flex shrink-0 items-center gap-1 rounded-md border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                          class="inline-flex shrink-0 items-center gap-1 rounded-md border bg-background px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:border-primary/35 hover:text-foreground"
                         >
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
                             <circle cx="11" cy="11" r="8" />
                             <path d="m21 21-4.3-4.3" />
                           </svg>
@@ -426,8 +431,8 @@ const historicalAdmin = [
         const isCurrent = btn === target;
         btn.setAttribute('aria-pressed', String(isCurrent));
         btn.className = isCurrent
-          ? 'rounded-full border border-primary bg-primary px-3 py-1 text-xs font-medium text-primary-foreground transition-colors'
-          : 'rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground';
+          ? 'rounded-lg border border-primary bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground transition-colors duration-150'
+          : 'rounded-lg border bg-background px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:bg-secondary hover:text-foreground';
       });
       applyFilters();
     });

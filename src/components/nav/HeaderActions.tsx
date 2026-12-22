@@ -38,10 +38,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { Badge } from '@/components/ui/badge';
-import { ReligionIcon } from '@/components/icons/ReligionIcon';
 import { createParishSearcher, type SearchableParish } from '@/lib/search';
-import { getReligionLabel } from '@/lib/religion';
+import { getReligionMeta } from '@/lib/religion';
 import { getParishUrl } from '@/lib/url';
 import { cn } from '@/lib/utils';
 
@@ -49,7 +47,7 @@ type ThemePreference = 'light' | 'dark' | 'system';
 
 const NAV_LINKS = [
   { label: 'Інтерактивна мапа', href: '/', icon: MapPin },
-  { label: 'Список парафій за поділом', href: '/hierarchy/', icon: ListTree },
+  { label: 'Список парафій', href: '/hierarchy/', icon: ListTree },
   { label: 'Розширений пошук', href: '/search/', icon: Search },
   { label: 'Про проєкт', href: '/about/', icon: Info },
 ] as const;
@@ -177,20 +175,25 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
     href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 
   return (
-    <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
       {/* Quick Search Trigger (⌘K) */}
       <Button
         variant="outline"
         size="sm"
         onClick={() => setCommandOpen(true)}
-        className="size-8 px-0 text-muted-foreground hover:text-foreground sm:h-8 sm:w-auto sm:gap-2 sm:px-2.5"
+        className="size-9 rounded-lg px-0 text-muted-foreground hover:text-foreground sm:h-9 sm:w-auto sm:gap-2.5 sm:px-3"
         aria-label="Швидкий пошук парафій (Ctrl+K)"
       >
-        <Search className="size-3.5" />
-        <span className="hidden sm:inline">Швидкий пошук…</span>
-        <kbd className="hidden rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground lg:inline">
-          ⌘K
-        </kbd>
+        <Search className="size-4" strokeWidth={1.75} />
+        <span className="hidden text-sm font-normal sm:inline">Швидкий пошук</span>
+        <span className="hidden items-center gap-0.5 lg:inline-flex" aria-hidden="true">
+          <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border bg-muted px-1 font-mono text-[11px] font-medium text-muted-foreground">
+            ⌘
+          </kbd>
+          <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border bg-muted px-1 font-mono text-[11px] font-medium text-muted-foreground">
+            K
+          </kbd>
+        </span>
       </Button>
 
       {/* Theme Switcher */}
@@ -200,38 +203,39 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
             <Button
               variant="ghost"
               size="icon-sm"
+              className="size-9 rounded-lg text-muted-foreground hover:text-foreground"
               aria-label="Перемкнути тему оформлення"
             />
           }
         >
           {resolvedTheme === 'dark' ? (
-            <Moon className="size-4" />
+            <Moon className="size-4" strokeWidth={1.75} />
           ) : (
-            <Sun className="size-4" />
+            <Sun className="size-4" strokeWidth={1.75} />
           )}
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-40">
+        <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Тема оформлення</DropdownMenuLabel>
             <DropdownMenuItem onClick={() => handleThemeSelect('light')}>
-              <Sun className="size-4" />
+              <Sun className="size-4" strokeWidth={1.75} />
               <span>Світла</span>
               {themePref === 'light' && (
-                <span className="ml-auto text-xs text-primary">●</span>
+                <span className="ml-auto size-1.5 rounded-full bg-primary" aria-hidden="true" />
               )}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => handleThemeSelect('dark')}>
-              <Moon className="size-4" />
+              <Moon className="size-4" strokeWidth={1.75} />
               <span>Темна</span>
               {themePref === 'dark' && (
-                <span className="ml-auto text-xs text-primary">●</span>
+                <span className="ml-auto size-1.5 rounded-full bg-primary" aria-hidden="true" />
               )}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => handleThemeSelect('system')}>
-              <Monitor className="size-4" />
+              <Monitor className="size-4" strokeWidth={1.75} />
               <span>Системна</span>
               {themePref === 'system' && (
-                <span className="ml-auto text-xs text-primary">●</span>
+                <span className="ml-auto size-1.5 rounded-full bg-primary" aria-hidden="true" />
               )}
             </DropdownMenuItem>
           </DropdownMenuGroup>
@@ -245,23 +249,34 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
             <Button
               variant="ghost"
               size="icon-sm"
-              className="md:hidden"
+              className="size-9 rounded-lg md:hidden"
               aria-label="Відкрити меню навігації"
             />
           }
         >
-          <Menu className="size-5" />
+          <Menu className="size-5" strokeWidth={1.75} />
         </SheetTrigger>
-        <SheetContent side="right" className="w-72">
+        <SheetContent side="right" className="w-76">
           <SheetHeader className="border-b pb-4 pr-12">
-            <SheetTitle className="font-serif text-base leading-snug">
-              Каталог метричних книг
-            </SheetTitle>
-            <SheetDescription>
-              Державний архів Рівненської області
-            </SheetDescription>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/logo.svg"
+                alt=""
+                width="32"
+                height="32"
+                className="size-8 shrink-0 rounded-lg"
+              />
+              <div className="min-w-0">
+                <SheetTitle className="font-heading text-sm font-semibold leading-snug">
+                  Каталог метричних книг
+                </SheetTitle>
+                <SheetDescription className="text-xs">
+                  Державний архів Рівненської області
+                </SheetDescription>
+              </div>
+            </div>
           </SheetHeader>
-          <nav aria-label="Мобільна навігація" className="flex flex-col gap-1 px-2">
+          <nav aria-label="Мобільна навігація" className="flex flex-col gap-1 px-2 pt-2">
             {NAV_LINKS.map(({ label, href, icon: Icon }) => {
               const active = isActive(href);
               return (
@@ -271,13 +286,19 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
                   onClick={() => setSheetOpen(false)}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                    'flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-150',
                     active
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-foreground hover:bg-muted',
+                      ? 'bg-secondary text-foreground'
+                      : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
                   )}
                 >
-                  <Icon className="size-4 shrink-0" />
+                  <Icon
+                    className={cn(
+                      'size-4 shrink-0',
+                      active ? 'text-primary' : 'text-muted-foreground',
+                    )}
+                    strokeWidth={1.75}
+                  />
                   <span>{label}</span>
                 </a>
               );
@@ -295,7 +316,7 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
       >
         <Command shouldFilter={false}>
           <CommandInput
-            placeholder="Введіть назву села, містечка або парафії…"
+            placeholder="Назва села, містечка або парафії"
             value={query}
             onValueChange={setQuery}
           />
@@ -307,64 +328,63 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
             ) : (
               <>
                 <CommandEmpty>
-                  Нічого не знайдено. Спробуйте іншу назву населеного пункту.
+                  Нічого не знайдено — спробуйте іншу назву населеного пункту
                 </CommandEmpty>
 
                 <CommandGroup
                   heading={
                     query.trim().length >= 2
                       ? `Знайдені парафії (${quickResults.length})`
-                      : 'Парафії з оцифрованими сканами'
+                      : 'Парафії з онлайн-сканами'
                   }
                 >
-                  {quickResults.map((parish) => (
-                    <CommandItem
-                      key={parish.id}
-                      value={parish.id}
-                      onSelect={() => navigate(getParishUrl(parish.id))}
-                      className="flex items-start gap-2.5 py-2"
-                    >
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border bg-muted/50">
-                        <ReligionIcon religion={parish.religion} className="size-3.5" />
-                      </span>
-                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="truncate font-medium text-foreground">
-                          {parish.title}
+                  {quickResults.map((parish) => {
+                    const meta = getReligionMeta(parish.religion);
+                    return (
+                      <CommandItem
+                        key={parish.id}
+                        value={parish.id}
+                        onSelect={() => navigate(getParishUrl(parish.id))}
+                        className="flex items-start gap-2.5 py-2"
+                      >
+                        <span className="mt-0.5 flex w-5 shrink-0 items-center justify-center">
+                          <img
+                            src={meta.markerIcon}
+                            alt=""
+                            width={14}
+                            height={21}
+                            className="h-5 w-auto object-contain"
+                          />
                         </span>
-                        <span className="truncate text-xs text-muted-foreground">
-                          {parish.churchSettlement}
-                          {parish.district ? ` · ${parish.district}` : ''} ·{' '}
-                          {getReligionLabel(parish.religion)}
-                        </span>
-                      </div>
-                      {parish.digitizedCount > 0 && (
-                        <Badge
-                          variant="secondary"
-                          className="shrink-0 bg-scan-surface text-scan-surface-fg text-[10px]"
-                        >
-                          {parish.digitizedCount} скан.
-                        </Badge>
-                      )}
-                    </CommandItem>
-                  ))}
+                        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                          <span className="truncate font-medium text-foreground">
+                            {parish.title}
+                          </span>
+                          <span className="truncate text-xs text-muted-foreground">
+                            {parish.churchSettlement}
+                            {parish.district ? ` · ${parish.district}` : ''} · {meta.label}
+                          </span>
+                        </div>
+                        {parish.digitizedCount > 0 && (
+                          <span className="shrink-0 font-mono text-xs tabular-nums text-scan-surface-fg">
+                            {parish.digitizedCount} PDF
+                          </span>
+                        )}
+                      </CommandItem>
+                    );
+                  })}
                 </CommandGroup>
 
                 <CommandSeparator />
 
                 <CommandGroup heading="Навігація">
-                  <CommandItem
-                    value="nav-map"
-                    onSelect={() => navigate('/')}
-                  >
-                    <Compass className="size-4" />
+                  <CommandItem value="nav-map" onSelect={() => navigate('/')}>
+                    <Compass className="size-4 text-muted-foreground" strokeWidth={1.75} />
                     <span>Інтерактивна мапа парафій</span>
                   </CommandItem>
-                  <CommandItem
-                    value="nav-hierarchy"
-                    onSelect={() => navigate('/hierarchy/')}
-                  >
-                    <ListTree className="size-4" />
-                    <span>Адміністративна ієрархія</span>
+                  <CommandItem value="nav-hierarchy" onSelect={() => navigate('/hierarchy/')}>
+                    <ListTree className="size-4 text-muted-foreground" strokeWidth={1.75} />
+                    <span>Список парафій за поділом</span>
                   </CommandItem>
                   <CommandItem
                     value="nav-search"
@@ -376,7 +396,7 @@ export default function HeaderActions({ currentPath }: HeaderActionsProps) {
                       )
                     }
                   >
-                    <BookOpen className="size-4" />
+                    <BookOpen className="size-4 text-muted-foreground" strokeWidth={1.75} />
                     <span>
                       {query.trim()
                         ? `Шукати «${query.trim()}» на сторінці пошуку`

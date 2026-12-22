@@ -9,10 +9,12 @@ export interface ReligionMeta {
   key: ReligionKey;
   label: string;
   shortLabel: string;
-  /** Hex color for MapLibre WebGL expressions (MapLibre style spec does not parse oklch) */
+  /** Path to the user's custom 2x Retina map marker pin in public/icons/ */
+  markerIcon: string;
+  /** MapLibre image registry ID */
+  mapImageId: string;
+  /** Authentic hex color matching public/icons/r_*.png */
   mapColor: string;
-  /** Contrasting stroke/border color on map markers */
-  mapStroke: string;
   /** Semantic badge styling using design-system tokens */
   badgeClass: string;
 }
@@ -22,41 +24,51 @@ export const RELIGIONS: Record<ReligionKey, ReligionMeta> = {
     key: 'orthodox',
     label: 'Православна',
     shortLabel: 'Православні',
-    mapColor: '#d97706',
-    mapStroke: '#fffbeb',
-    badgeClass: 'bg-religion-orthodox/15 text-religion-orthodox-fg border-religion-orthodox/30',
+    markerIcon: '/icons/r_orthodox.png',
+    mapImageId: 'pin-orthodox',
+    mapColor: '#E5B400',
+    badgeClass:
+      'bg-religion-orthodox/14 text-religion-orthodox-fg border-religion-orthodox/30',
   },
   roman_catholic: {
     key: 'roman_catholic',
     label: 'Римо-католицька',
     shortLabel: 'Римо-католицькі',
-    mapColor: '#dc2626',
-    mapStroke: '#fef2f2',
-    badgeClass: 'bg-religion-catholic/15 text-religion-catholic-fg border-religion-catholic/30',
+    markerIcon: '/icons/r_roman_catholic.png',
+    mapImageId: 'pin-roman_catholic',
+    mapColor: '#C8102E',
+    badgeClass:
+      'bg-religion-catholic/12 text-religion-catholic-fg border-religion-catholic/28',
   },
   greek_catholic: {
     key: 'greek_catholic',
     label: 'Греко-католицька',
     shortLabel: 'Греко-католицькі',
-    mapColor: '#0284c7',
-    mapStroke: '#f0f9ff',
-    badgeClass: 'bg-religion-greek/15 text-religion-greek-fg border-religion-greek/30',
+    markerIcon: '/icons/r_greek_catholic.png',
+    mapImageId: 'pin-greek_catholic',
+    mapColor: '#007FFF',
+    badgeClass:
+      'bg-religion-greek/12 text-religion-greek-fg border-religion-greek/28',
   },
   judaism: {
     key: 'judaism',
     label: 'Іудаїзм',
     shortLabel: 'Іудейські',
-    mapColor: '#2563eb',
-    mapStroke: '#eff6ff',
-    badgeClass: 'bg-religion-judaism/15 text-religion-judaism-fg border-religion-judaism/30',
+    markerIcon: '/icons/r_judaism.png',
+    mapImageId: 'pin-judaism',
+    mapColor: '#00388F',
+    badgeClass:
+      'bg-religion-judaism/12 text-religion-judaism-fg border-religion-judaism/28',
   },
   lutheran: {
     key: 'lutheran',
     label: 'Лютеранська',
     shortLabel: 'Лютеранські',
-    mapColor: '#15803d',
-    mapStroke: '#f0fdf4',
-    badgeClass: 'bg-religion-lutheran/15 text-religion-lutheran-fg border-religion-lutheran/30',
+    markerIcon: '/icons/r_lutheran.png',
+    mapImageId: 'pin-lutheran',
+    mapColor: '#228B22',
+    badgeClass:
+      'bg-religion-lutheran/12 text-religion-lutheran-fg border-religion-lutheran/28',
   },
 };
 

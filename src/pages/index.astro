@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ParishMapExplorer from '@/components/map/ParishMapExplorer';
-import ReligionIcon from '@/components/icons/ReligionIcon.astro';
 import { getStatistics } from '@/lib/data';
 import { RELIGION_ORDER, RELIGIONS } from '@/lib/religion';
 import { resolveSiteUrl, siteConfig } from '@/lib/site';
 
 const stats = getStatistics();
 const baseUrl = resolveSiteUrl(Astro.site);
+const scanCoveragePct = Math.round((stats.parishesWithScans / Math.max(stats.parishes, 1)) * 100);
+const maxReligionCount = Math.max(...RELIGION_ORDER.map((k) => stats.byReligion[k]), 1);
 
 const jsonLd = [
   {
@@ -42,121 +43,152 @@ const jsonLd = [
   fullWidthMain={true}
   jsonLd={jsonLd}
 >
-  <div class="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col gap-5 p-4 sm:px-6 lg:flex-row lg:px-8">
-    <!-- Primary Interactive Vector Map (MapLibre GL JS v6 + OpenFreeMap) -->
+  <div class="mx-auto flex w-full max-w-[1600px] flex-1 flex-col gap-4 p-3 sm:px-5 sm:py-4 lg:flex-row lg:px-6">
+    <!-- Primary Interactive Vector Map (MapLibre GL JS v6 + OpenFreeMap + Custom Confession Pins) -->
     <section
       aria-label="Інтерактивна карта парафій"
-      class="relative h-[65dvh] min-h-[460px] w-full flex-none overflow-hidden rounded-2xl border bg-card shadow-sm lg:h-[calc(100dvh-7rem)] lg:w-auto lg:flex-1"
+      class="surface-panel relative h-[64dvh] min-h-[460px] w-full flex-none overflow-hidden rounded-2xl border bg-card lg:h-[calc(100dvh-6rem)] lg:w-auto lg:flex-1"
     >
       <ParishMapExplorer client:load className="absolute inset-0 h-full w-full" />
     </section>
 
-    <!-- Archival Atlas Sidebar (Static Zero-JS HTML) -->
-    <aside class="flex w-full shrink-0 flex-col gap-4 lg:w-80 xl:w-88">
-      <!-- Summary & Key Metrics -->
-      <section class="rounded-2xl border bg-card p-5 shadow-2xs">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <p class="text-[11px] font-semibold tracking-wider text-primary uppercase">
-              Цифровий архів ДАРО
-            </p>
-            <h1 class="mt-1 font-serif text-xl font-bold tracking-tight text-foreground">
-              Мапа метричних книг
-            </h1>
+    <!-- Unified Atlas Panel (Static Zero-JS HTML, hairline-divided rhythm) -->
+    <aside class="surface-panel flex w-full shrink-0 flex-col justify-between rounded-2xl border bg-card lg:h-[calc(100dvh-6rem)] lg:w-80 lg:overflow-y-auto xl:w-[344px]">
+      <div class="flex flex-col">
+        <!-- Context Header -->
+        <section class="p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-primary">
+              Державний архів Рівненської області
+            </span>
+            <span class="shrink-0 whitespace-nowrap font-mono text-xs tabular-nums text-muted-foreground">
+              {stats.years}
+            </span>
           </div>
-          <span class="shrink-0 whitespace-nowrap rounded-lg border bg-muted/70 px-2 py-1 font-mono text-xs font-medium text-muted-foreground">
-            {stats.years}
-          </span>
-        </div>
 
-        <p class="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-          Визначайте найближчі історичні парафії до потрібного села та переходьте
-          прямо до оцифрованих сканів фонду Р–740.
-        </p>
+          <h1 class="mt-2 font-heading text-xl font-semibold tracking-tight text-foreground">
+            Мапа метричних книг
+          </h1>
 
-        <dl class="mt-4 grid grid-cols-2 gap-2.5 border-t pt-4">
-          <div class="rounded-xl border bg-background/70 p-3">
-            <dt class="text-[11px] font-medium text-muted-foreground">Парафій</dt>
-            <dd class="mt-0.5 font-mono text-xl font-semibold text-foreground">
-              {stats.parishes.toLocaleString('uk-UA')}
-            </dd>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Знаходьте історичні парафії поруч із потрібним селом і переходьте до оцифрованих справ фонду Р–740.
+          </p>
+        </section>
+
+        <!-- Key Metrics (varied hierarchy, tabular figures, no nested card boxes) -->
+        <section class="border-t px-5 py-4" aria-label="Статистика каталогу">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="text-xs text-muted-foreground">Оцифрованих сканів ДАРО</span>
+            <span class="font-mono text-xs tabular-nums text-scan-surface-fg">
+              {stats.parishesWithScans} із {stats.parishes} парафій
+            </span>
           </div>
-          <div class="rounded-xl border border-scan/25 bg-scan-surface/60 p-3">
-            <dt class="text-[11px] font-medium text-scan-surface-fg">Сканів ДАРО</dt>
-            <dd class="mt-0.5 font-mono text-xl font-semibold text-scan-surface-fg">
+          <div class="mt-1 flex items-baseline gap-2.5">
+            <span class="font-heading text-3xl font-semibold leading-none tabular-nums text-foreground">
               {stats.digitalCopies.toLocaleString('uk-UA')}
-            </dd>
+            </span>
+            <span class="font-mono text-xs tabular-nums text-muted-foreground">
+              {scanCoveragePct}% охоплення
+            </span>
           </div>
-          <div class="rounded-xl border bg-background/70 p-3">
-            <dt class="text-[11px] font-medium text-muted-foreground">Унікальних книг</dt>
-            <dd class="mt-0.5 font-mono text-xl font-semibold text-foreground">
-              {stats.books.toLocaleString('uk-UA')}
-            </dd>
+          <div
+            class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary"
+            role="progressbar"
+            aria-valuenow={scanCoveragePct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Частка парафій з оцифрованими сканами"
+          >
+            <div
+              class="h-full rounded-full bg-primary"
+              style={`width: ${scanCoveragePct}%`}
+            />
           </div>
-          <div class="rounded-xl border bg-background/70 p-3">
-            <dt class="text-[11px] font-medium text-muted-foreground">З онлайн-сканами</dt>
-            <dd class="mt-0.5 font-mono text-xl font-semibold text-foreground">
-              {stats.parishesWithScans}
-            </dd>
-          </div>
-        </dl>
-      </section>
 
-      <!-- Confession Legend -->
-      <section class="rounded-2xl border bg-card p-5 shadow-2xs">
-        <h2 class="font-serif text-base font-semibold text-foreground">
-          Легенда конфесій
-        </h2>
-        <ul class="mt-3 flex flex-col gap-2 text-sm">
-          {RELIGION_ORDER.map((key) => {
-            const meta = RELIGIONS[key];
-            const count = stats.byReligion[key];
-            return (
-              <li class="flex items-center justify-between gap-2">
-                <span class="flex items-center gap-2 text-foreground/90">
-                  <span
-                    class="size-2.5 shrink-0 rounded-full ring-2 ring-background"
-                    style={`background-color: ${meta.mapColor}`}
-                    aria-hidden="true"
-                  />
-                  <ReligionIcon religion={key} class="size-3.5" />
-                  <span>{meta.label}</span>
-                </span>
-                <span class="font-mono text-xs text-muted-foreground">
-                  {count}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-        <div class="mt-3 flex items-center gap-2 border-t pt-3 text-xs text-muted-foreground">
-          <span class="size-3 shrink-0 rounded-full border-2 border-scan" aria-hidden="true" />
-          <span>Зелене кільце навколо маркера позначає наявність оцифрованих сканів</span>
-        </div>
-      </section>
+          <dl class="mt-4 grid grid-cols-2 divide-x divide-border border-t pt-3.5">
+            <div class="pr-3">
+              <dt class="text-xs text-muted-foreground">Парафій на мапі</dt>
+              <dd class="mt-1 font-heading text-2xl font-medium leading-none tabular-nums text-foreground">
+                {stats.parishes.toLocaleString('uk-UA')}
+              </dd>
+            </div>
+            <div class="pl-4">
+              <dt class="text-xs text-muted-foreground">Унікальних книг</dt>
+              <dd class="mt-1 font-heading text-2xl font-medium leading-none tabular-nums text-foreground">
+                {stats.books.toLocaleString('uk-UA')}
+              </dd>
+            </div>
+          </dl>
+        </section>
 
-      <!-- Quick Actions -->
-      <section class="rounded-2xl border bg-card p-5 shadow-2xs">
-        <h2 class="font-serif text-base font-semibold text-foreground">
-          Швидка навігація
-        </h2>
-        <div class="mt-3 flex flex-col gap-2">
+        <!-- Confession Distribution with Real Map Marker Pins & Proportional Bars -->
+        <section class="border-t px-5 py-4" aria-label="Конфесії на мапі">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-medium text-foreground">
+              Маркери конфесій
+            </h2>
+            <span class="font-mono text-xs tabular-nums text-muted-foreground">
+              {stats.parishes}
+            </span>
+          </div>
+
+          <ul class="mt-3 flex flex-col gap-2.5">
+            {RELIGION_ORDER.map((key) => {
+              const meta = RELIGIONS[key];
+              const count = stats.byReligion[key];
+              const barPct = Math.max(4, Math.round((count / maxReligionCount) * 100));
+              return (
+                <li class="flex items-center gap-2.5">
+                  <span class="flex w-5 shrink-0 items-center justify-center">
+                    <img
+                      src={meta.markerIcon}
+                      alt=""
+                      width="15"
+                      height="22"
+                      class="h-[22px] w-auto object-contain"
+                      decoding="async"
+                    />
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-2 text-sm">
+                      <span class="truncate text-foreground/90">{meta.label}</span>
+                      <span class="font-mono text-xs tabular-nums text-muted-foreground">
+                        {count}
+                      </span>
+                    </div>
+                    <div class="mt-1 h-[3px] w-full overflow-hidden rounded-full bg-secondary">
+                      <div
+                        class="h-full rounded-full"
+                        style={`width: ${barPct}%; background-color: ${meta.mapColor}`}
+                      />
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </div>
+
+      <!-- Quiet Direct Links -->
+      <nav aria-label="Додаткові розділи" class="border-t p-3">
+        <div class="flex flex-col gap-1">
           <a
             href="/search/"
-            class="flex items-center justify-between rounded-xl border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted"
+            class="flex h-9 items-center justify-between rounded-lg px-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
           >
             <span>Розширений пошук сіл</span>
-            <span class="text-xs text-muted-foreground">→</span>
+            <span class="text-xs text-muted-foreground" aria-hidden="true">→</span>
           </a>
           <a
             href="/hierarchy/"
-            class="flex items-center justify-between rounded-xl border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-muted"
+            class="flex h-9 items-center justify-between rounded-lg px-2.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
           >
             <span>Перегляд за громадами</span>
-            <span class="text-xs text-muted-foreground">→</span>
+            <span class="text-xs text-muted-foreground" aria-hidden="true">→</span>
           </a>
         </div>
-      </section>
+      </nav>
     </aside>
   </div>
 </BaseLayout>

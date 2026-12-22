@@ -46,7 +46,7 @@ const breadcrumbJsonLd = {
 
     <header class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
           {region.name}
         </h1>
         <p class="mt-1 text-base text-muted-foreground">
@@ -55,7 +55,7 @@ const breadcrumbJsonLd = {
       </div>
       <a
         href="/hierarchy/"
-        class="inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        class="inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
       >
         <span aria-hidden="true">←</span>
         <span>Усі області</span>
@@ -71,23 +71,23 @@ const breadcrumbJsonLd = {
         return (
           <a
             href={getHierarchyUrl(region.name, district.name)}
-            class="group flex flex-col justify-between gap-4 rounded-xl border bg-card p-5 text-card-foreground shadow-2xs transition-all hover:border-primary/40 hover:shadow-md"
+            class="surface-panel group flex flex-col justify-between gap-4 rounded-xl border bg-card p-5 text-card-foreground transition-colors duration-150 hover:border-primary/35"
           >
             <div>
-              <h2 class="font-serif text-lg font-semibold leading-snug text-foreground group-hover:text-primary">
+              <h2 class="font-heading text-base font-medium leading-snug text-foreground transition-colors duration-150 group-hover:text-primary">
                 {district.name}
               </h2>
-              <p class="mt-1 text-sm text-muted-foreground">
+              <p class="mt-1 text-sm text-muted-foreground tabular-nums">
                 {pluralUk(district.hromadas.length, 'громада', 'громади', 'громад')}
               </p>
             </div>
-            <div class="flex items-center justify-between border-t pt-3 text-xs">
-              <span class="rounded-md border bg-muted/60 px-2 py-0.5 font-mono text-muted-foreground">
+            <div class="flex items-center justify-between border-t pt-3 text-xs tabular-nums">
+              <span class="font-mono text-muted-foreground">
                 {pluralUk(parishCount, 'парафія', 'парафії', 'парафій')}
               </span>
               <span class="inline-flex items-center gap-1 font-medium text-primary">
                 <span>Громади</span>
-                <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+                <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span>
               </span>
             </div>
           </a>

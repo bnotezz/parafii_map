@@ -31,16 +31,16 @@ const breadcrumbJsonLd = {
 
     <header class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 class="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
           Інші регіони
         </h1>
-        <p class="mt-1 text-base text-muted-foreground">
+        <p class="mt-1 text-base text-muted-foreground tabular-nums">
           Парафії поза межами основних областей · {pluralUk(parishes.length, 'парафія', 'парафії', 'парафій')}
         </p>
       </div>
       <a
         href="/hierarchy/"
-        class="inline-flex w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        class="inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border bg-card px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-secondary"
       >
         <span aria-hidden="true">←</span>
         <span>Усі області</span>

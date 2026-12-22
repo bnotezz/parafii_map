@@ -70,6 +70,7 @@
 
 У репозиторії підключені стандартні Agent Skills у `.agents/skills/`:
 - `modern-web-guidance` (Google Chrome / MDN Modern Web Guidance 1.0)
+- `unslop` (Damir Sokolovsky `@heydamir`, CC BY 4.0 — аудит і полірування UI у 9 проходів)
 - `astro-dev` (Astro 7 + Zod 4 + Tailwind CSS v4)
 - `shadcn` (shadcn/ui v4 + Base UI)
 - `frameworks-on-cloudflare`, `workers-best-practices`, `wrangler`, `web-perf` (Cloudflare Official Skills)

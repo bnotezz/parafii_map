@@ -8,8 +8,8 @@ export const GET: APIRoute = () => {
     description: siteConfig.description,
     start_url: '/',
     display: 'standalone',
-    theme_color: '#2b4c8c',
-    background_color: '#f8f6f0',
+    theme_color: '#5A34DD',
+    background_color: '#f7f8fb',
     lang: 'uk',
     icons: [
       {

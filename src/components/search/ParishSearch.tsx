@@ -35,7 +35,7 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { ReligionIcon } from '@/components/icons/ReligionIcon';
+import { pluralUk } from '@/lib/format';
 import {
   RELIGION_ORDER,
   RELIGIONS,
@@ -174,7 +174,7 @@ export default function ParishSearch() {
       {/* Header & Search Controls */}
       <section className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 text-center">
         <div className="flex flex-col gap-2">
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Пошук парафій
           </h1>
           <p className="text-base text-muted-foreground">
@@ -184,15 +184,15 @@ export default function ParishSearch() {
         </div>
 
         <div className="w-full max-w-xl">
-          <InputGroup className="h-11 bg-card shadow-xs">
+          <InputGroup className="surface-panel h-11 rounded-lg bg-card">
             <InputGroupAddon align="inline-start">
-              <Search className="size-4" />
+              <Search className="size-4 text-muted-foreground" strokeWidth={1.75} />
             </InputGroupAddon>
             <InputGroupInput
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Наприклад: Рівне, Острог, Бакорин, Дубно…"
+              placeholder="Наприклад: Рівне, Острог, Бакорин, Дубно"
               aria-label="Пошук за назвою населеного пункту або парафії"
               className="text-base"
             />
@@ -203,7 +203,7 @@ export default function ParishSearch() {
                   onClick={() => setQuery('')}
                   aria-label="Очистити пошук"
                 >
-                  <X className="size-3.5" />
+                  <X className="size-3.5" strokeWidth={1.75} />
                 </InputGroupButton>
               </InputGroupAddon>
             )}
@@ -233,22 +233,28 @@ export default function ParishSearch() {
                 <ToggleGroupItem
                   key={key}
                   value={key}
-                  className="gap-1.5 rounded-full px-3 text-xs"
+                  className="h-9 gap-2 rounded-lg px-3 text-xs"
                 >
-                  <ReligionIcon religion={key} className="size-3.5" />
+                  <img
+                    src={meta.markerIcon}
+                    alt=""
+                    width={12}
+                    height={18}
+                    className="h-4.5 w-auto shrink-0 object-contain"
+                  />
                   <span>{meta.label}</span>
                 </ToggleGroupItem>
               );
             })}
           </ToggleGroup>
 
-          <label className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground shadow-2xs">
+          <label className="inline-flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border bg-card px-3.5 text-xs font-medium text-foreground">
             <Switch
               checked={onlyDigitized}
               onCheckedChange={setOnlyDigitized}
               size="sm"
             />
-            <FileCheck2 className="size-3.5 text-scan" />
+            <FileCheck2 className="size-4 text-scan" strokeWidth={1.75} />
             <span>Лише парафії з онлайн-сканами ДАРО</span>
           </label>
         </div>
@@ -286,10 +292,11 @@ export default function ParishSearch() {
               <EmptyMedia variant="icon">
                 <BookOpen />
               </EmptyMedia>
-              <EmptyTitle>Почніть пошук у каталозі ({parishes.length} парафій)</EmptyTitle>
+              <EmptyTitle>
+                Почніть пошук у каталозі ({pluralUk(parishes.length, 'парафія', 'парафії', 'парафій')})
+              </EmptyTitle>
               <EmptyDescription>
-                Введіть щонайменше 2 літери назви села чи містечка або скористайтеся
-                фільтрами конфесій вище.
+                Введіть щонайменше 2 літери назви села чи містечка або скористайтеся фільтрами конфесій вище
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
@@ -299,6 +306,7 @@ export default function ParishSearch() {
                     key={sample}
                     variant="outline"
                     size="sm"
+                    className="rounded-lg"
                     onClick={() => setQuery(sample)}
                   >
                     {sample}
@@ -315,11 +323,11 @@ export default function ParishSearch() {
               </EmptyMedia>
               <EmptyTitle>Парафій не знайдено</EmptyTitle>
               <EmptyDescription>
-                Спробуйте змінити пошуковий запит, перевірте правопис або скиньте активні фільтри.
+                Спробуйте змінити пошуковий запит, перевірте правопис або скиньте активні фільтри
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
-              <Button variant="outline" size="sm" onClick={resetAll}>
+              <Button variant="outline" size="sm" className="rounded-lg" onClick={resetAll}>
                 Скинути фільтри
               </Button>
             </EmptyContent>
@@ -327,10 +335,10 @@ export default function ParishSearch() {
         ) : (
           <>
             <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-              <p className="text-sm text-muted-foreground">
-                Знайдено парафій:{' '}
-                <strong className="font-semibold text-foreground">
-                  {displayedParishes.length}
+              <p className="text-sm text-muted-foreground tabular-nums">
+                Знайдено:{' '}
+                <strong className="font-medium text-foreground">
+                  {pluralUk(displayedParishes.length, 'парафія', 'парафії', 'парафій')}
                 </strong>
               </p>
               {(query || hasFilters) && (
@@ -355,17 +363,23 @@ export default function ParishSearch() {
                 return (
                   <Card
                     key={parish.id}
-                    className="cv-auto flex h-full flex-col justify-between transition-all hover:border-primary/40 hover:shadow-md"
+                    className="cv-auto surface-panel flex h-full flex-col justify-between rounded-xl transition-colors duration-150 hover:border-primary/35"
                   >
                     <CardHeader className="gap-3">
                       <div className="flex items-start gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-muted/60">
-                          <ReligionIcon religion={parish.religion} className="size-4" />
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-secondary/60">
+                          <img
+                            src={meta.markerIcon}
+                            alt=""
+                            width={16}
+                            height={24}
+                            className="h-6 w-auto object-contain"
+                          />
                         </span>
-                        <CardTitle className="font-serif text-base leading-snug">
+                        <CardTitle className="font-heading text-base font-medium leading-snug">
                           <a
                             href={getParishUrl(parish.id)}
-                            className="transition-colors hover:text-primary"
+                            className="transition-colors duration-150 hover:text-primary"
                           >
                             {parish.title}
                           </a>
@@ -376,42 +390,42 @@ export default function ParishSearch() {
                     <CardContent className="flex flex-col gap-2 text-sm text-muted-foreground">
                       {parish.churchSettlement && (
                         <div
-                          className="flex items-center gap-1.5"
+                          className="flex items-center gap-2"
                           title={locationLine || parish.churchSettlement}
                         >
-                          <Church className="size-3.5 shrink-0 opacity-75" />
+                          <Church className="size-4 shrink-0 opacity-75" strokeWidth={1.75} />
                           <span className="truncate">{parish.churchSettlement}</span>
                         </div>
                       )}
                       {parish.settlementsLine && (
                         <div
-                          className="flex items-start gap-1.5"
+                          className="flex items-start gap-2"
                           title={parish.settlementsLine}
                         >
-                          <MapPin className="mt-0.5 size-3.5 shrink-0 opacity-75" />
+                          <MapPin className="mt-0.5 size-4 shrink-0 opacity-75" strokeWidth={1.75} />
                           <span className="line-clamp-2 text-xs leading-relaxed">
                             {parish.settlementsLine}
                           </span>
                         </div>
                       )}
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 tabular-nums">
                         <Badge
                           variant="outline"
-                          className={cn('text-xs font-medium', meta.badgeClass)}
+                          className={cn('rounded-md text-xs font-medium', meta.badgeClass)}
                         >
                           {meta.label}
                         </Badge>
                         {parish.booksCount > 0 && (
-                          <Badge variant="secondary" className="font-mono text-xs">
+                          <Badge variant="secondary" className="rounded-md font-mono text-xs">
                             {parish.booksCount} кн.
                           </Badge>
                         )}
                         {parish.digitizedCount > 0 && (
                           <Badge
                             variant="outline"
-                            className="border-scan/30 bg-scan-surface font-mono text-xs text-scan-surface-fg"
+                            className="rounded-md border-scan/25 bg-scan-surface font-mono text-xs text-scan-surface-fg"
                           >
-                            {parish.digitizedCount} онлайн
+                            {parish.digitizedCount} PDF
                           </Badge>
                         )}
                       </div>
@@ -422,10 +436,11 @@ export default function ParishSearch() {
                         <Button
                           variant="ghost"
                           size="xs"
+                          className="rounded-lg"
                           render={<a href={`/?focus=${encodeURIComponent(parish.id)}`} />}
                           nativeButton={false}
                         >
-                          <Crosshair className="size-3.5" />
+                          <Crosshair className="size-3.5" strokeWidth={1.75} />
                           <span>На мапі</span>
                         </Button>
                       ) : (
@@ -433,11 +448,12 @@ export default function ParishSearch() {
                       )}
                       <Button
                         size="sm"
+                        className="rounded-lg"
                         render={<a href={getParishUrl(parish.id)} />}
                         nativeButton={false}
                       >
                         <span>Детальніше</span>
-                        <ArrowRight className="size-3.5" />
+                        <ArrowRight className="size-3.5" strokeWidth={1.75} />
                       </Button>
                     </CardFooter>
                   </Card>
