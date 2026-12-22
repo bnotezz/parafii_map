@@ -179,7 +179,7 @@ export default function ParishSearch() {
           </h1>
           <p className="text-base text-muted-foreground">
             Знайдіть парафію за історичною чи сучасною назвою населеного пункту,
-            конфесією або наявністю онлайн-сканів ДАРО
+            конфесією або наявністю онлайн-сканів
           </p>
         </div>
 
@@ -255,7 +255,7 @@ export default function ParishSearch() {
               size="sm"
             />
             <FileCheck2 className="size-4 text-scan" strokeWidth={1.75} />
-            <span>Лише парафії з онлайн-сканами ДАРО</span>
+            <span>Лише парафії з онлайн-сканами</span>
           </label>
         </div>
       </section>

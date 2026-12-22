@@ -5,6 +5,10 @@ import { getStatistics } from '@/lib/data';
 import { siteConfig } from '@/lib/site';
 
 const stats = getStatistics();
+const sourceListFormatter = new Intl.ListFormat('uk', { style: 'long', type: 'conjunction' });
+const scanSourceNames = sourceListFormatter.format(
+  stats.scanSources.map((source) => source.shortLabel),
+);
 
 const techStack = [
   {
@@ -59,7 +63,10 @@ const techStack = [
             парафій, <strong class="font-medium text-foreground">{stats.books.toLocaleString('uk-UA')}</strong> унікальних
             метричних книг за <strong class="font-medium text-foreground">{stats.years}</strong> роки та{' '}
             <strong class="font-medium text-foreground">{stats.digitalCopies.toLocaleString('uk-UA')}</strong> автоматично
-            синхронізованих посилань на оцифровані справи ДАРО.
+            синхронізованих PDF-файлів із джерел {scanSourceNames} (покрито{' '}
+            <strong class="font-medium text-foreground">{stats.parishesWithScans}</strong> із{' '}
+            {stats.parishes} парафій; прив&rsquo;язано справ у каталозі:{' '}
+            <strong class="font-medium text-foreground">{stats.matchedDigitizedBooks.toLocaleString('uk-UA')}</strong>).
           </p>
         </div>
       </section>
@@ -81,47 +88,66 @@ const techStack = [
           </li>
           <li class="flex items-start gap-2.5 rounded-xl border bg-background/70 p-3.5">
             <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-            <span>Автоматичне регулярне оновлення посилань на нові оцифровані справи ДАРО</span>
+            <span>Автоматичне регулярне оновлення посилань на оцифровані справи з підключених джерел ({scanSourceNames})</span>
           </li>
         </ul>
       </section>
 
       <section class="surface-panel rounded-2xl border bg-card p-6">
         <h2 class="font-heading text-lg font-medium">Джерела даних</h2>
-        <div class="mt-4 grid gap-4 sm:grid-cols-2">
-          <div class="rounded-xl border bg-background/70 p-4">
-            <h3 class="text-sm font-medium text-foreground">
-              Державний архів Рівненської області (ДАРО)
-            </h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Основне джерело оцифрованих метричних книг фонду Р–740 та архівних описів
-            </p>
-            <a
-              href="https://rv.archives.gov.ua/ocifrovani-sprav?period=5&&fund=5"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-            >
-              <span>Оцифровані справи ДАРО</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="rounded-xl border bg-background/70 p-4">
-            <h3 class="text-sm font-medium text-foreground">
-              Каталог метричних книг
-            </h3>
-            <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Друкований каталог та географічний покажчик населених пунктів із сайту ДАРО
-            </p>
-            <a
-              href="https://rv.archives.gov.ua/dovidkovyj-aparat"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-            >
-              <span>Довідковий апарат ДАРО</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {stats.scanSources.map((source) => (
+            <div class="flex flex-col justify-between rounded-xl border bg-background/70 p-4">
+              <div>
+                <h3 class="text-sm font-medium text-foreground">
+                  {source.label}
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                  {source.description}
+                </p>
+              </div>
+              <div class="mt-3 flex flex-col gap-2 border-t pt-3">
+                <p class="font-mono text-xs tabular-nums text-muted-foreground">
+                  <span class="font-medium text-foreground">{source.totalFiles.toLocaleString('uk-UA')}</span> PDF ·{' '}
+                  {source.matchedCatalogBooks.toLocaleString('uk-UA')} у каталозі
+                </p>
+                <a
+                  href={source.homepageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                >
+                  <span>Перейти до {source.shortLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          ))}
+
+          <div class="flex flex-col justify-between rounded-xl border bg-background/70 p-4">
+            <div>
+              <h3 class="text-sm font-medium text-foreground">
+                Каталог метричних книг ДАРО
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                Друкований каталог та географічний покажчик населених пунктів із сайту ДАРО
+              </p>
+            </div>
+            <div class="mt-3 flex flex-col gap-2 border-t pt-3">
+              <p class="font-mono text-xs tabular-nums text-muted-foreground">
+                <span class="font-medium text-foreground">{stats.parishes.toLocaleString('uk-UA')}</span> парафій ·{' '}
+                {stats.books.toLocaleString('uk-UA')} книг
+              </p>
+              <a
+                href="https://rv.archives.gov.ua/dovidkovyj-aparat"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+              >
+                <span>Довідковий апарат ДАРО</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -84,7 +84,7 @@ This project's Baseline target is **Baseline Widely available**. Allow **Newly a
 
 - `src/pages/` — маршрути Astro 7 (статичні сторінки ієрархії, досьє парафій, головна мапа, пошук, про проєкт, `404.astro`) та статичні ендпоінти (`/data/parafii.geojson`, `/data/search-index.json`, `/robots.txt`, `/manifest.webmanifest`).
 - `src/layouts/`, `src/components/` — базовий layout, нульовий-JS статичний UI (`.astro`), компоненти `shadcn/ui v4` (`src/components/ui/` на `@base-ui/react`) та ізольовані React-острови (`map/`, `search/`, `nav/`).
-- `src/lib/` — Zod 4 схеми, build-time шар даних, пошук (`Fuse.js`), транслітерація URL, Windows-1250 кодер та unit-тести (`*.test.ts`).
+- `src/lib/` — Zod 4 схеми, єдиний реєстр джерел оцифрованих сканів (`scan-sources.ts`: ДАРО, JewArchive та майбутні джерела), build-time шар даних (`data.ts`), пошук (`Fuse.js`), транслітерація URL, Windows-1250 кодер та unit-тести (`*.test.ts`).
 - `src/styles/global.css` — дизайн-система на Tailwind CSS v4 та OKLCH-токенах.
 - `public/` — іконки, `og-image.png`, `_headers` та `_redirects` для Cloudflare Workers Static Assets.
 - `wrangler.jsonc` — конфігурація Cloudflare Workers Static Assets (`workers_dev`, `preview_urls`, `previews`, `observability`, `assets`).

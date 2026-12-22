@@ -1,11 +1,9 @@
 import { z } from 'astro/zod';
 import rawCatalog from '@data/catalog.json';
 import rawTree from '@data/parafii_tree.json';
-import rawScans from '@data/fond_P720.json';
 import rawRomanCatholic from '@data/roman_catholic_parafii.json';
 import rawGeoJsonText from '@data/parafii.geojson?raw';
 import {
-  FondScanSchema,
   GeoJsonCollectionSchema,
   RawCatalogParishSchema,
   RomanCatholicEntrySchema,
@@ -13,8 +11,16 @@ import {
   type RawBookRecord,
   type TreeRegion,
 } from './schemas';
+import {
+  createScanRegistry,
+  makeArchiveCaseKey,
+  type ResolvedScan,
+  type ScanSourceStats,
+} from './scan-sources';
 import { normalizeReligion, type ReligionKey } from './religion';
 import { normalizeForUrl } from './url';
+
+export type { ResolvedScan, ScanSourceStats } from './scan-sources';
 
 export type BookCategoryKey =
   | 'births'
@@ -25,7 +31,11 @@ export type BookCategoryKey =
   | 'divorces';
 
 export interface EnrichedBookRecord extends RawBookRecord {
+  /** All digitized scans resolved across all registered scan sources */
+  scans: ResolvedScan[];
+  /** Primary scan URL (first resolved scan, for convenience/backwards compatibility) */
   url?: string;
+  /** Primary scan title */
   scanTitle?: string;
 }
 
@@ -93,11 +103,16 @@ export interface SearchIndexItem {
 
 export interface Statistics {
   parishes: number;
+  /** Total unique digitized PDF files across all registered scan sources */
   digitalCopies: number;
+  /** Unique catalog metric books linked to at least one online scan */
+  matchedDigitizedBooks: number;
   books: number;
   years: string | null;
   byReligion: Record<ReligionKey, number>;
   parishesWithScans: number;
+  /** Per-source digitized scan breakdown from src/lib/scan-sources.ts */
+  scanSources: ScanSourceStats[];
 }
 
 export interface EnrichedGeoJsonFeature {
@@ -174,18 +189,9 @@ let cachedStore: DataStore | null = null;
 function buildStore(): DataStore {
   const catalog = z.array(RawCatalogParishSchema).parse(rawCatalog);
   const tree = z.array(TreeRegionSchema).parse(rawTree);
-  const scans = z.array(FondScanSchema).parse(rawScans);
+  const scanRegistry = createScanRegistry();
   const romanCatholic = z.array(RomanCatholicEntrySchema).parse(rawRomanCatholic);
   const geoJson = GeoJsonCollectionSchema.parse(JSON.parse(rawGeoJsonText));
-
-  // O(1) scan lookup keyed by "opys::sprava" for fond Р–740
-  const scansByKey = new Map<string, { url: string; name: string }>();
-  for (const scan of scans) {
-    scansByKey.set(`${scan.opys}::${scan.sprava}`, {
-      url: scan.url,
-      name: scan.name,
-    });
-  }
 
   // O(1) Roman Catholic metadata lookup
   const rcById = new Map<string, { query?: string; geneteka?: string }>();
@@ -239,6 +245,8 @@ function buildStore(): DataStore {
   }
 
   const uniqueBooks = new Set<string>();
+  const matchedDigitizedBooks = new Set<string>();
+  const matchedKeysBySource = new Map<string, Set<string>>();
   let minYear = Infinity;
   let maxYear = -Infinity;
   const byReligion: Record<ReligionKey, number> = {
@@ -262,15 +270,30 @@ function buildStore(): DataStore {
           minYear = Math.min(minYear, range[0]);
           maxYear = Math.max(maxYear, range[1]);
         }
-        uniqueBooks.add(`${book.fond}/${book.opys}/${book.book}`);
+        const caseKey = makeArchiveCaseKey(book.fond, book.opys, book.book);
+        uniqueBooks.add(caseKey);
 
-        if (book.fond === 'Р–740') {
-          const match = scansByKey.get(`${book.opys}::${book.book}`);
-          if (match) {
-            return { ...book, url: match.url, scanTitle: match.name };
+        const resolvedScans = scanRegistry.lookup(book.fond, book.opys, book.book);
+        if (resolvedScans.length > 0) {
+          matchedDigitizedBooks.add(caseKey);
+          for (const scan of resolvedScans) {
+            let set = matchedKeysBySource.get(scan.sourceId);
+            if (!set) {
+              set = new Set<string>();
+              matchedKeysBySource.set(scan.sourceId, set);
+            }
+            set.add(caseKey);
           }
+
+          return {
+            ...book,
+            scans: resolvedScans,
+            url: resolvedScans[0].url,
+            scanTitle: resolvedScans[0].title,
+          };
         }
-        return { ...book };
+
+        return { ...book, scans: [] };
       });
     };
 
@@ -291,7 +314,7 @@ function buildStore(): DataStore {
 
     const allBooks = Object.values(books).flat();
     const totalBooksCount = allBooks.length;
-    const digitizedBooksCount = allBooks.filter((b) => Boolean(b.url)).length;
+    const digitizedBooksCount = allBooks.filter((b) => b.scans.length > 0).length;
     if (digitizedBooksCount > 0) parishesWithScans += 1;
 
     return {
@@ -378,9 +401,12 @@ function buildStore(): DataStore {
     }),
   };
 
+  const scanSources = scanRegistry.buildSourceStats(matchedKeysBySource);
+
   const statistics: Statistics = {
     parishes: parishes.length,
-    digitalCopies: scans.length,
+    digitalCopies: scanRegistry.totalFilesCount,
+    matchedDigitizedBooks: matchedDigitizedBooks.size,
     books: uniqueBooks.size,
     years:
       Number.isFinite(minYear) && Number.isFinite(maxYear)
@@ -388,6 +414,7 @@ function buildStore(): DataStore {
         : null,
     byReligion,
     parishesWithScans,
+    scanSources,
   };
 
   return {

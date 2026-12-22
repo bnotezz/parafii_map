@@ -24,3 +24,19 @@ export function pluralUk(
 
   return `${count} ${form}`;
 }
+
+/**
+ * Formats byte size into concise Ukrainian units (e.g. "22,1 МБ").
+ */
+export function formatFileSizeUk(bytes?: number): string {
+  if (bytes === undefined || !Number.isFinite(bytes) || bytes < 0) return '';
+  if (bytes < 1024) return `${Math.round(bytes)} Б`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${Math.round(kb)} КБ`;
+  const mb = kb / 1024;
+  if (mb < 1024) {
+    return `${mb.toLocaleString('uk-UA', { maximumFractionDigits: 1 })} МБ`;
+  }
+  const gb = mb / 1024;
+  return `${gb.toLocaleString('uk-UA', { maximumFractionDigits: 2 })} ГБ`;
+}

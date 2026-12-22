@@ -36,6 +36,15 @@ export const FondScanSchema = z.object({
   url: z.url(),
 });
 
+export const JewArchiveScanSchema = z.object({
+  name: z.string(),
+  fond: z.string(),
+  opys: z.string(),
+  sprava: z.string(),
+  size: z.number().nonnegative().optional(),
+  url: z.url(),
+});
+
 export const RomanCatholicEntrySchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -96,6 +105,7 @@ export const GeoJsonCollectionSchema = z.object({
 export type RawCatalogParish = z.infer<typeof RawCatalogParishSchema>;
 export type RawBookRecord = z.infer<typeof RawBookRecordSchema>;
 export type FondScan = z.infer<typeof FondScanSchema>;
+export type JewArchiveScan = z.infer<typeof JewArchiveScanSchema>;
 export type RomanCatholicEntry = z.infer<typeof RomanCatholicEntrySchema>;
 export type TreeRegion = z.infer<typeof TreeRegionSchema>;
 export type TreeDistrict = z.infer<typeof TreeDistrictSchema>;

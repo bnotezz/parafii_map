@@ -104,9 +104,11 @@ pnpm run deploy:preview  # Preview-деплой
 
 ---
 
-## Автоматичний парсинг архівних даних (`scraper/`)
+## Автоматичний парсинг архівних даних (`scraper/`) та реєстр джерел сканів
 
 Оновлення оцифрованих справ із сайту ДАРО (`data/fond_P720.json`) та JewArchive (`data/jewarchive.json`) виконується скриптом `scraper/scraper.ts` і запускається автоматично через GitHub Actions ([`.github/workflows/scrape.yml`](./.github/workflows/scrape.yml)) за розкладом (1-го та 15-го числа кожного місяця) або вручну (`workflow_dispatch`).
+
+Усі джерела оцифрованих PDF-сканів підключаються **в одному місці** — у реєстрі [`src/lib/scan-sources.ts`](./src/lib/scan-sources.ts) (`SCAN_SOURCE_DEFINITIONS`). Щоб додати нове джерело сканів у майбутньому, достатньо додати Zod-схему у `src/lib/schemas.ts` та один запис у `SCAN_SOURCE_DEFINITIONS` — статистика на головній, фільтри на мапі й у пошуку, PDF-посилання на сторінках парафій та перелік джерел на `/about/` оновляться автоматично.
 
 ### Локальний запуск та тестування
 

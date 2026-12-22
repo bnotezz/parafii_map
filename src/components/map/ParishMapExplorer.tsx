@@ -800,7 +800,7 @@ export default function ParishMapExplorer({ className }: ParishMapExplorerProps)
             <label className="flex cursor-pointer items-center justify-between gap-2 border-t pt-3 text-xs font-medium text-foreground">
               <span className="inline-flex items-center gap-2">
                 <FileCheck2 className="size-4 text-scan" strokeWidth={1.75} />
-                <span>Лише з онлайн-сканами ДАРО</span>
+                <span>Лише з онлайн-сканами</span>
               </span>
               <Switch
                 checked={onlyDigitized}
@@ -915,7 +915,7 @@ export default function ParishMapExplorer({ className }: ParishMapExplorerProps)
                 {selectedParish.properties.digitizedCount > 0 ? (
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-scan/25 bg-scan-surface px-2 py-0.5 font-mono text-xs font-medium text-scan-surface-fg">
                     <FileCheck2 className="size-3.5" strokeWidth={1.75} />
-                    {selectedParish.properties.digitizedCount} PDF у ДАРО
+                    {selectedParish.properties.digitizedCount} PDF онлайн
                   </span>
                 ) : (
                   <span className="text-xs text-muted-foreground">
