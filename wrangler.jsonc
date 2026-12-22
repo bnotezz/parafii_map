@@ -1,12 +1,16 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "daro-metric-map",
-  "compatibility_date": "2026-02-24",
-  "compatibility_flags": [
-    "nodejs_compat"
-  ],
-  "pages_build_output_dir": ".vercel/output/static",
-  "vars": {
-    "NEXT_PUBLIC_SITE_URL": "daro-metric-map.pages.dev",
-    "NEXT_PUBLIC_GA_ID": "G-N59TPX2CTN"
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
   }
 }

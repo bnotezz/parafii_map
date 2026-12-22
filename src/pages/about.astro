@@ -1,0 +1,181 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdditionalResources from '@/components/AdditionalResources.astro';
+import { getStatistics } from '@/lib/data';
+import { siteConfig } from '@/lib/site';
+
+const stats = getStatistics();
+const sourceListFormatter = new Intl.ListFormat('uk', { style: 'long', type: 'conjunction' });
+const scanSourceNames = sourceListFormatter.format(
+  stats.scanSources.map((source) => source.shortLabel),
+);
+
+const techStack = [
+  {
+    name: 'Astro 7',
+    desc: 'Статична генерація сторінок із 0 KB зайвого JavaScript та ізольованими інтерактивними островами.',
+  },
+  {
+    name: 'Cloudflare Workers Static Assets',
+    desc: 'Швидка доставка статичного сайту через глобальну мережу Cloudflare із захисними заголовками.',
+  },
+  {
+    name: 'MapLibre GL JS + OpenFreeMap',
+    desc: 'Апаратно прискорена векторна WebGL-карта з кластеризацією, фільтрами та підтримкою темної теми.',
+  },
+  {
+    name: 'shadcn/ui (Base UI) + Tailwind CSS v4',
+    desc: 'Сучасні доступні компоненти інтерфейсу та адаптивна дизайн-система на OKLCH-токенах.',
+  },
+];
+---
+
+<BaseLayout
+  title="Про проєкт"
+  description="Інформація про відкритий проєкт інтерактивної карти та каталогу метричних книг Державного архіву Рівненської області (ДАРО)"
+  canonicalPath="/about/"
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <header class="mb-8 flex flex-col gap-2">
+      <p class="text-xs font-medium text-primary">
+        Відкритий дослідницький проєкт
+      </p>
+      <h1 class="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+        Про проєкт
+      </h1>
+      <p class="max-w-2xl text-base text-muted-foreground">
+        Цифровий атлас та каталог метричних книг Державного архіву Рівненської області
+      </p>
+    </header>
+
+    <div class="flex flex-col gap-6">
+      <section class="surface-panel rounded-2xl border bg-card p-6">
+        <h2 class="font-heading text-lg font-medium">Мета проєкту</h2>
+        <div class="mt-3 flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            Цей проєкт створено для полегшення пошуку метричних книг (народжень, шлюбів
+            та смертей) із фондів Державного архіву Рівненської області (ДАРО). Замість
+            ручного перегортання PDF-каталогу дослідники можуть швидко знайти найближчі
+            історичні парафії на карті та миттєво перейти до оцифрованих сканів.
+          </p>
+          <p class="tabular-nums">
+            Зараз у каталозі зібрано <strong class="font-medium text-foreground">{stats.parishes.toLocaleString('uk-UA')}</strong>{' '}
+            парафій, <strong class="font-medium text-foreground">{stats.books.toLocaleString('uk-UA')}</strong> унікальних
+            метричних книг за <strong class="font-medium text-foreground">{stats.years}</strong> роки та{' '}
+            <strong class="font-medium text-foreground">{stats.digitalCopies.toLocaleString('uk-UA')}</strong> автоматично
+            синхронізованих PDF-файлів із джерел {scanSourceNames} (покрито{' '}
+            <strong class="font-medium text-foreground">{stats.parishesWithScans}</strong> із{' '}
+            {stats.parishes} парафій; прив&rsquo;язано справ у каталозі:{' '}
+            <strong class="font-medium text-foreground">{stats.matchedDigitizedBooks.toLocaleString('uk-UA')}</strong>).
+          </p>
+        </div>
+      </section>
+
+      <section class="surface-panel rounded-2xl border bg-card p-6">
+        <h2 class="font-heading text-lg font-medium">Можливості сайту</h2>
+        <ul class="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
+          <li class="flex items-start gap-2.5 rounded-xl border bg-background/70 p-3.5">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>Векторна інтерактивна мапа з кластеризацією, фільтрацією конфесій і прямими посиланнями на парафії</span>
+          </li>
+          <li class="flex items-start gap-2.5 rounded-xl border bg-background/70 p-3.5">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>Швидкий глобальний пошук <kbd class="rounded border bg-muted px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd> та нечіткий пошук по історичних і сучасних назвах сіл</span>
+          </li>
+          <li class="flex items-start gap-2.5 rounded-xl border bg-background/70 p-3.5">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>Ієрархічна навігація за сучасним адміністративно-територіальним поділом</span>
+          </li>
+          <li class="flex items-start gap-2.5 rounded-xl border bg-background/70 p-3.5">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>Автоматичне регулярне оновлення посилань на оцифровані справи з підключених джерел ({scanSourceNames})</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="surface-panel rounded-2xl border bg-card p-6">
+        <h2 class="font-heading text-lg font-medium">Джерела даних</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {stats.scanSources.map((source) => (
+            <div class="flex flex-col justify-between rounded-xl border bg-background/70 p-4">
+              <div>
+                <h3 class="text-sm font-medium text-foreground">
+                  {source.label}
+                </h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                  {source.description}
+                </p>
+              </div>
+              <div class="mt-3 flex flex-col gap-2 border-t pt-3">
+                <p class="font-mono text-xs tabular-nums text-muted-foreground">
+                  <span class="font-medium text-foreground">{source.totalFiles.toLocaleString('uk-UA')}</span> PDF ·{' '}
+                  {source.matchedCatalogBooks.toLocaleString('uk-UA')} у каталозі
+                </p>
+                <a
+                  href={source.homepageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                >
+                  <span>Перейти до {source.shortLabel}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          ))}
+
+          <div class="flex flex-col justify-between rounded-xl border bg-background/70 p-4">
+            <div>
+              <h3 class="text-sm font-medium text-foreground">
+                Каталог метричних книг ДАРО
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                Друкований каталог та географічний покажчик населених пунктів із сайту ДАРО
+              </p>
+            </div>
+            <div class="mt-3 flex flex-col gap-2 border-t pt-3">
+              <p class="font-mono text-xs tabular-nums text-muted-foreground">
+                <span class="font-medium text-foreground">{stats.parishes.toLocaleString('uk-UA')}</span> парафій ·{' '}
+                {stats.books.toLocaleString('uk-UA')} книг
+              </p>
+              <a
+                href="https://rv.archives.gov.ua/dovidkovyj-aparat"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+              >
+                <span>Довідковий апарат ДАРО</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <AdditionalResources showArchiveInfo={true} />
+
+      <section class="surface-panel rounded-2xl border bg-card p-6">
+        <h2 class="font-heading text-lg font-medium">Технічна реалізація</h2>
+        <dl class="mt-4 grid gap-3 sm:grid-cols-2">
+          {techStack.map((item) => (
+            <div class="rounded-xl border bg-background/70 p-4">
+              <dt class="text-sm font-medium text-foreground">{item.name}</dt>
+              <dd class="mt-1 text-xs leading-relaxed text-muted-foreground">{item.desc}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-5">
+          <a
+            href={siteConfig.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium text-foreground transition-colors duration-150 hover:border-primary/35 hover:bg-secondary"
+          >
+            <span>Вихідний код на GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

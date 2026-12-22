@@ -1,0 +1,4 @@
+# Exclude OS and VCS metadata from Cloudflare Workers Static Assets uploads
+**/.DS_Store
+**/.git
+**/node_modules

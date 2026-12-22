@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ParishSearch from '@/components/search/ParishSearch';
+---
+
+<BaseLayout
+  title="Пошук парафій"
+  description="Пошук парафій та метричних книг ДАРО за назвою населеного пункту, конфесією та наявністю оцифрованих сканів"
+  canonicalPath="/search/"
+>
+  <ParishSearch client:load />
+</BaseLayout>
