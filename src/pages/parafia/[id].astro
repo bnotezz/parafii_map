@@ -78,14 +78,16 @@ function getScanButtonLabel(
     const partSuffix = scan.partLabel ?? `#${partIndex}`;
     return hasMultipleSources
       ? `${scan.sourceShortLabel} ${partSuffix}`
-      : `PDF ${partSuffix}`;
+      : partSuffix;
   }
 
-  if (scan.partLabel) {
-    return `${scan.sourceShortLabel} ${scan.partLabel}`;
+  if (hasMultipleSources) {
+    return scan.partLabel
+      ? `${scan.sourceShortLabel} ${scan.partLabel}`
+      : scan.sourceShortLabel;
   }
 
-  return `PDF · ${scan.sourceShortLabel}`;
+  return scan.partLabel ? `PDF ${scan.partLabel}` : 'PDF';
 }
 
 function getScanTooltip(scan: ResolvedScan): string {
@@ -191,7 +193,7 @@ const historicalAdmin = [
         </span>
         {parish.digitizedBooksCount > 0 && (
           <span class="rounded-md border border-scan/25 bg-scan-surface px-2.5 py-1 font-mono text-xs font-medium text-scan-surface-fg">
-            {parish.digitizedBooksCount} PDF онлайн{parishSourceLabels.length > 0 ? ` · ${parishSourceLabels.join(', ')}` : ''}
+            {parish.digitizedBooksCount} PDF онлайн
           </span>
         )}
       </div>
@@ -401,6 +403,7 @@ const historicalAdmin = [
                               target="_blank"
                               rel="noopener noreferrer"
                               title={getScanTooltip(scan)}
+                              aria-label={`Відкрити скан: ${getScanTooltip(scan)}`}
                               class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-scan px-2.5 py-1.5 text-xs font-medium text-scan-foreground transition-opacity duration-150 hover:opacity-90"
                             >
                               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="size-3.5" aria-hidden="true">
