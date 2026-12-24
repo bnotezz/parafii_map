@@ -1,0 +1,6158 @@
+{
+  "metadata": {
+    "title": "Описи православних церков Волинської губернії (1806 р. та пізніші)",
+    "sourceMapUrl": "https://www.google.com/maps/d/viewer?mid=1vnKv04b3FGMqxvGSxEW2v04SAuU_FhU",
+    "mapId": "1vnKv04b3FGMqxvGSxEW2v04SAuU_FhU",
+    "historicalContext": "Унікальні описи православних церков Волинської губернії (аналог візитацій), створені переважно у 1806 р. на виконання указу Волинської консисторії від 9 травня 1806 р. Зберігаються у фондах духовних правлінь ДАВоО, ДАРО, ДАТО, ДАХмО та ДАЖО.",
+    "extractedAt": "2026-12-24",
+    "scope": "Включено: (1) усі записи для православних парафій, що вже є в проєкті (data/parafii_locations.json); (2) усі інші населені пункти у межах сучасної Рівненської області (за полігоном OSM relation 71236) з позначенням можливих приписних сіл; (3) окремий список населених пунктів поза Рівненщиною, де в каталозі є лише неправославні парафії; (4) нотатки про неідентифіковані справи духовних правлінь Рівненщини (ДАРО).",
+    "totalSourcePlacemarks": 625,
+    "excludedOutsideRivneUnmatched": 439,
+    "stats": {
+      "totalRecords": 171,
+      "matchedParishRecords": 124,
+      "uniqueMatchedParishes": 131,
+      "rivneAffiliatedSettlementOnly": 41,
+      "rivneMissingWithoutParish": 6,
+      "otherConfessionOnlyOutsideRivne": 4,
+      "unidentifiedNotesCount": 3,
+      "totalArchiveCases": 194,
+      "byArchiveInRecords": {
+        "ДАРО": 150,
+        "ДАВоО": 17,
+        "ДАТО": 7,
+        "ДАЖО": 6,
+        "ДАХмО": 1
+      },
+      "byConsistoryBoard": {
+        "Рівненське духовне правління": 95,
+        "Дубенське духовне правління": 34,
+        "Луцьке духовне правління": 16,
+        "Острозьке духовне правління": 11,
+        "Кременецьке та Овруцьке духовне правління": 8,
+        "Новоград-Волинське духовне правління": 4,
+        "Володимирське духовне правління": 1,
+        "Заславське духовне правління": 1,
+        "Ковельське та Житомирське духовні правління": 1
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "f5ebc69c",
+      "name": "Грані",
+      "consistoryBoard": "Володимирське духовне правління",
+      "coordinates": [
+        26.341145,
+        51.531968
+      ],
+      "inRivneOblast": true,
+      "status": "rivne_missing",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Дубровицька міська громада",
+        "settlement": "Грані",
+        "katotth": "UA56080070100089321"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "369",
+          "opys": "1",
+          "sprava": "8",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 369-1-8 1806"
+    },
+    {
+      "id": "60347b7d",
+      "name": "Боратин",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.334589,
+        50.290219
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Крупецька сільська громада",
+        "settlement": "Боратин",
+        "katotth": "UA56040150030041370"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "3",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-3 1806",
+      "affiliatedToParishIds": [
+        "121cc6a1",
+        "b59f5e23",
+        "5d3513a7"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "af1f5cd6",
+      "name": "Боремець",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.397326,
+        50.601258
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Ярославицька сільська громада",
+        "settlement": "Боремець",
+        "katotth": "UA56040370020065547"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "33",
+          "year": 1807,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-33 1807",
+      "matchedParishIds": [
+        "b412d4d8"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.32
+    },
+    {
+      "id": "88faba0d",
+      "name": "Буща",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        26.238345,
+        50.311674
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Мізоцька селищна громада",
+        "settlement": "Буща",
+        "katotth": "UA56060410060040625"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "4",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-4 1806",
+      "matchedParishIds": [
+        "0d84b02a"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.17
+    },
+    {
+      "id": "ac2327f8",
+      "name": "Білобережжя",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        26.007503,
+        50.435575
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Мирогощанська сільська громада",
+        "settlement": "Білоберіжжя",
+        "katotth": "UA56040170020027137"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "2",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-2 1806",
+      "matchedParishIds": [
+        "f8923078"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.86
+    },
+    {
+      "id": "1d9a984c",
+      "name": "Більче",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.306578,
+        50.530224
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Боремельська сільська громада",
+        "settlement": "Більче",
+        "katotth": "UA56040030030011000"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "32",
+          "year": 1807,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-32 1807",
+      "affiliatedToParishIds": [
+        "61d4176f"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "71867802",
+      "name": "Варковичі",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.962307,
+        50.469226
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Варковицька сільська громада",
+        "settlement": "Варковичі",
+        "katotth": "UA56040050010014223"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "5",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-5 1806",
+      "matchedParishIds": [
+        "2a41c59f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.64
+    },
+    {
+      "id": "5a4299dc",
+      "name": "Верба",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.605079,
+        50.270729
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Вербська сільська громада",
+        "settlement": "Верба",
+        "katotth": "UA56040070010071469"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "6",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-6 1806",
+      "matchedParishIds": [
+        "3acc850e"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.47
+    },
+    {
+      "id": "03b1c4b2",
+      "name": "Вербень",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.217254,
+        50.389037
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Демидівська селищна громада",
+        "settlement": "Вербень",
+        "katotth": "UA56040090020088413"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "8",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-8 1806",
+      "matchedParishIds": [
+        "4613bb07"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.21
+    },
+    {
+      "id": "127586f7",
+      "name": "Вовковиї",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.38435,
+        50.370007
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Демидівська селищна громада",
+        "settlement": "Вовковиї",
+        "katotth": "UA56040090050027085"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "9",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-9 1806",
+      "matchedParishIds": [
+        "b79936ef"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.38
+    },
+    {
+      "id": "741e95bb",
+      "name": "Вовничі",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.399848,
+        50.536928
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Бокіймівська сільська громада",
+        "settlement": "Вовничі",
+        "katotth": "UA56040010050024255"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "10",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-10 1806",
+      "matchedParishIds": [
+        "1a1bd1d9"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.14
+    },
+    {
+      "id": "11262af7",
+      "name": "Дубно",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.759954,
+        50.401118
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Дубенська міська громада",
+        "settlement": "Дубно",
+        "katotth": "UA56040110010080334"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "43",
+          "year": 1831,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "44",
+          "year": 1831,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "45",
+          "year": 1831,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-43 1831; ДАРО 367-1-44 1831; ДАРО 367-1-45 1831",
+      "matchedParishIds": [
+        "ead280da",
+        "bcd1c5c3",
+        "935b7912",
+        "08d814f6",
+        "b3c8fb6c",
+        "a47aedec"
+      ],
+      "matchMethod": "settlement_multiple_parishes",
+      "distanceKm": 2.21,
+      "note": "У населеному пункті в каталозі кілька православних парафій — уточнення конкретної церкви потребує перегляду справи"
+    },
+    {
+      "id": "a6741117",
+      "name": "Красне",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.358918,
+        50.516773
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Бокіймівська сільська громада",
+        "settlement": "Красне",
+        "katotth": "UA56040010090014325"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "12",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-12 1806",
+      "matchedParishIds": [
+        "e73c719f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 2.3
+    },
+    {
+      "id": "c80a560d",
+      "name": "Листвин",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.979942,
+        50.402811
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Мирогощанська сільська громада",
+        "settlement": "Листвин",
+        "katotth": "UA56040170080058208"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "14",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-14 1806",
+      "matchedParishIds": [
+        "8783fd1d"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.17
+    },
+    {
+      "id": "5bd561dd",
+      "name": "Лішня",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.356036,
+        50.436129
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Демидівська селищна громада",
+        "settlement": "Лішня",
+        "katotth": "UA56040090130036578"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "15",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-15 1806",
+      "affiliatedToParishIds": [
+        "9110a38f"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "070d2959",
+      "name": "Мала Городниця",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.45993,
+        50.646616
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Ярославицька сільська громада",
+        "settlement": "Велика Городниця"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "16",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-16 1806",
+      "affiliatedToParishIds": [
+        "16f45902",
+        "b0fe056d"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії",
+      "locationNote": "За зворотним геокодуванням OSM (поблизу с. Велика Городниця)"
+    },
+    {
+      "id": "58b160ea",
+      "name": "Мокре",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.932771,
+        50.438869
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Мирогощанська сільська громада",
+        "settlement": "Мокре",
+        "katotth": "UA56040170100094086"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "40",
+          "year": 1808,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-40 1808",
+      "affiliatedToParishIds": [
+        "c4e2f660"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "141d489e",
+      "name": "Молодава",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.909409,
+        50.462418
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Привільненська сільська громада",
+        "settlement": "Молодаво Перше",
+        "katotth": "UA56040270120092968"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "17",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-17 1806",
+      "matchedParishIds": [
+        "c4e2f660"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.35
+    },
+    {
+      "id": "a0e666bf",
+      "name": "Обгів",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.944943,
+        50.322158
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Семидубська сільська громада",
+        "settlement": "Соснівка",
+        "katotth": "UA56040310150039517"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "34",
+          "year": 1807,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-34 1807",
+      "matchedParishIds": [
+        "d66fc1f3"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 1.03,
+      "note": "Історична назва с. Соснівка (у каталозі: «Обгов (Соснівка)»)"
+    },
+    {
+      "id": "43443f5a",
+      "name": "Острів",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        26.049754,
+        50.410609
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Мирогощанська сільська громада",
+        "settlement": "Острів",
+        "katotth": "UA56040170130052927"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "41",
+          "year": 1808,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-41 1808",
+      "affiliatedToParishIds": [
+        "950c6ff7"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "17d98664",
+      "name": "Остріїв",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.477734,
+        50.529497
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Млинівська селищна громада",
+        "settlement": "Остріїв",
+        "katotth": "UA56040190260084629"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "18",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-18 1806",
+      "affiliatedToParishIds": [
+        "19850723"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "d4df2469",
+      "name": "Пашева",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.251375,
+        50.522058
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Боремельська сільська громада",
+        "settlement": "Пашева",
+        "katotth": "UA56040030090094844"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "35",
+          "year": 1807,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-35 1807",
+      "affiliatedToParishIds": [
+        "24034fd5",
+        "653980a1"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "adb73904",
+      "name": "Пекалів",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.658223,
+        50.45537
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Бокіймівська сільська громада",
+        "settlement": "Пекалів",
+        "katotth": "UA56040010110080025"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "19",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-19 1806",
+      "affiliatedToParishIds": [
+        "59a04970"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "5cc16ed1",
+      "name": "Пляшева",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.195183,
+        50.355631
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Демидівська селищна громада",
+        "settlement": "Пляшева",
+        "katotth": "UA56040090180083363"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "23",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-23 1806",
+      "matchedParishIds": [
+        "d074ef71",
+        "12cbef72"
+      ],
+      "matchMethod": "settlement_multiple_parishes",
+      "distanceKm": 0.19,
+      "note": "У населеному пункті в каталозі кілька православних парафій — уточнення конкретної церкви потребує перегляду справи"
+    },
+    {
+      "id": "36579ac2",
+      "name": "Повча",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.50665,
+        50.372696
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Повчанська сільська громада",
+        "settlement": "Повча",
+        "katotth": "UA56040250010036203"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "20",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-20 1806",
+      "matchedParishIds": [
+        "f064b031"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.25
+    },
+    {
+      "id": "2f22a564",
+      "name": "Погорільці",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.808844,
+        50.458269
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Привільненська сільська громада",
+        "settlement": "Привільне",
+        "katotth": "UA56040270010065856"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "24",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-24 1806",
+      "matchedParishIds": [
+        "f9740f6d"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.64
+    },
+    {
+      "id": "0b90c49e",
+      "name": "Півче",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        26.1252,
+        50.354062
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Мізоцька селищна громада",
+        "settlement": "Півче",
+        "katotth": "UA56060410180058597"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "21",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-21 1806",
+      "matchedParishIds": [
+        "4b8c77b1"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.28
+    },
+    {
+      "id": "7e74ca97",
+      "name": "Рикані",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.314139,
+        50.606004
+      ],
+      "inRivneOblast": true,
+      "status": "rivne_missing",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Підлозцівська сільська громада",
+        "settlement": null
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "36",
+          "year": 1807,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-36 1807",
+      "locationNote": "За зворотним геокодуванням OSM"
+    },
+    {
+      "id": "61d81565",
+      "name": "Рогізне",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.343177,
+        50.387923
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Демидівська селищна громада",
+        "settlement": "Рогізне",
+        "katotth": "UA56040090190049546"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "25",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-25 1806",
+      "matchedParishIds": [
+        "3cf0d3b3"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.79
+    },
+    {
+      "id": "d667b9db",
+      "name": "Рудка",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.398727,
+        50.422938
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Демидівська селищна громада",
+        "settlement": "Рудка",
+        "katotth": "UA56040090200017532"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "26",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-26 1806",
+      "matchedParishIds": [
+        "3fc55530"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.68
+    },
+    {
+      "id": "75f36227",
+      "name": "Хотин",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.256006,
+        50.276025
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Крупецька сільська громада",
+        "settlement": "Хотин",
+        "katotth": "UA56040150250041185"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "27",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-27 1806",
+      "matchedParishIds": [
+        "3fb6c915"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.22,
+      "note": "с. Хотин, Дубенський район"
+    },
+    {
+      "id": "a811046c",
+      "name": "Цурків",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        26.09546,
+        50.469774
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Мізоцька селищна громада",
+        "settlement": "Цурків",
+        "katotth": "UA56060410260022625"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "28",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-28 1806",
+      "affiliatedToParishIds": [
+        "189b52f3",
+        "d3218e54"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "2a426d59",
+      "name": "Шепетин",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.764477,
+        50.186433
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Смизька селищна громада",
+        "settlement": "Шепетин",
+        "katotth": "UA56040330140084196"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "29",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-29 1806",
+      "matchedParishIds": [
+        "01fd6edd"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.46
+    },
+    {
+      "id": "7fe321dd",
+      "name": "Яловичі",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.41621,
+        50.652983
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Ярославицька сільська громада",
+        "settlement": "Яловичі",
+        "katotth": "UA56040370100023868"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "30",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-30 1806",
+      "affiliatedToParishIds": [
+        "7da1cb69"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "a5f8753f",
+      "name": "Ярославичі",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.437479,
+        50.633405
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Ярославицька сільська громада",
+        "settlement": "Ярославичі",
+        "katotth": "UA56040370010069487"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "38",
+          "year": 1807,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-38 1807",
+      "matchedParishIds": [
+        "7da1cb69"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.09
+    },
+    {
+      "id": "20c9ae00",
+      "name": "Жемелинці",
+      "consistoryBoard": "Заславське духовне правління",
+      "coordinates": [
+        26.412515,
+        49.977366
+      ],
+      "inRivneOblast": false,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Хмельницька область",
+        "rayon": "Шепетівський район",
+        "hromada": "Білогірська селищна громада",
+        "settlement": "Жемелинці",
+        "katotth": "UA68060030170082744"
+      },
+      "cases": [
+        {
+          "archive": "ДАХмО",
+          "fond": "316",
+          "opys": "2",
+          "sprava": "24",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАХМО 316-2-24 1806",
+      "matchedParishIds": [
+        "322d89d7"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.45
+    },
+    {
+      "id": "bc13e839",
+      "name": "Кисоричі",
+      "consistoryBoard": "Ковельське та Житомирське духовні правління",
+      "coordinates": [
+        27.258603,
+        51.199411
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Рокитнівська селищна громада",
+        "settlement": "Кисоричі",
+        "katotth": "UA56080150130016341"
+      },
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "344",
+          "opys": "1",
+          "sprava": "42",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 344-1-42 1806",
+      "matchedParishIds": [
+        "41950b3a"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.02
+    },
+    {
+      "id": "708fcfcf",
+      "name": "Батьків",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        25.30487,
+        50.100413
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Радивилівська міська громада",
+        "settlement": "Батьків",
+        "katotth": "UA56040290040084539"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "8",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО 272-1-8 1806;",
+      "matchedParishIds": [
+        "8bdb7b6c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.37
+    },
+    {
+      "id": "e96fd2ce",
+      "name": "Башарівка",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        25.341683,
+        50.103857
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Радивилівська міська громада",
+        "settlement": "Башарівка",
+        "katotth": "UA56040290050048619"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "2",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО 272-1-2 1806;",
+      "matchedParishIds": [
+        "09269bac"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.25
+    },
+    {
+      "id": "126a6303",
+      "name": "Борове",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        27.225109,
+        51.097543
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Рокитнівська селищна громада",
+        "settlement": "Борове",
+        "katotth": "UA56080150060055477"
+      },
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "343",
+          "opys": "1",
+          "sprava": "5",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 343-1-5 1806",
+      "matchedParishIds": [
+        "23987d0a"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.13
+    },
+    {
+      "id": "1d6acd59",
+      "name": "Білка",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        26.743308,
+        50.940287
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Білка",
+        "katotth": "UA56060030050056172"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "3",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО 272-1-3 1806;",
+      "affiliatedToParishIds": [
+        "cbb0ffed"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "8eb47219",
+      "name": "Головниця",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        27.080075,
+        50.624612
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Головниця",
+        "katotth": "UA56060310090062984"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "12",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО ДАТО 272-1-12 1806;",
+      "matchedParishIds": [
+        "d76376d3"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.41
+    },
+    {
+      "id": "e5737b1d",
+      "name": "Перенятин",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        25.369493,
+        50.091095
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Радивилівська міська громада",
+        "settlement": "Перенятин",
+        "katotth": "UA56040290180061724"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "18",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО 272-1-18 1806;",
+      "matchedParishIds": [
+        "ff51025a"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.56
+    },
+    {
+      "id": "7130a6f6",
+      "name": "Підзамче",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        25.404007,
+        50.068183
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Радивилівська міська громада",
+        "settlement": "Підзамче",
+        "katotth": "UA56040290190059279"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "24",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО 272-1-24 1806;",
+      "matchedParishIds": [
+        "34951df8"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.59
+    },
+    {
+      "id": "5673de2a",
+      "name": "Радзивилів",
+      "consistoryBoard": "Кременецьке та Овруцьке духовне правління",
+      "coordinates": [
+        25.253623,
+        50.125883
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Дубенський район",
+        "hromada": "Радивилівська міська громада",
+        "settlement": "Радивилів",
+        "katotth": "UA56040290010062068"
+      },
+      "cases": [
+        {
+          "archive": "ДАТО",
+          "fond": "272",
+          "opys": "1",
+          "sprava": "27",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАТО 272-1-27 1806;",
+      "matchedParishIds": [
+        "b0335777",
+        "e43b24ab",
+        "afdaa7bc"
+      ],
+      "matchMethod": "settlement_multiple_parishes",
+      "distanceKm": 0.42,
+      "note": "У населеному пункті в каталозі кілька православних парафій — уточнення конкретної церкви потребує перегляду справи"
+    },
+    {
+      "id": "efe64b89",
+      "name": "Андруга",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.106427,
+        51.499621
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Володимирецька селищна громада",
+        "settlement": "Зелене"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "1",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-1 1806",
+      "affiliatedToParishIds": [
+        "0c655c5f"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії",
+      "locationNote": "За зворотним геокодуванням OSM (поблизу с. Зелене)"
+    },
+    {
+      "id": "836fa7dd",
+      "name": "Бережки",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.60745,
+        51.524695
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Дубровицька міська громада",
+        "settlement": "Бережки",
+        "katotth": "UA56080070020088702"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "16",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-16 1806",
+      "matchedParishIds": [
+        "0604c7e5"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.33
+    },
+    {
+      "id": "28b26aed",
+      "name": "Бережниця",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.466138,
+        51.437497
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Дубровицька міська громада",
+        "settlement": "Бережниця",
+        "katotth": "UA56080070030079700"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "13",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-13 1806",
+      "matchedParishIds": [
+        "a70806c6"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.28
+    },
+    {
+      "id": "04d74dad",
+      "name": "Бистричі",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.907335,
+        50.881642
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Бистричі",
+        "katotth": "UA56060030040058279"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "8",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-8 1806",
+      "matchedParishIds": [
+        "54e969bd"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.03,
+      "note": "Точка Луцького дух. правління (ДАВоО)"
+    },
+    {
+      "id": "4e4615b3",
+      "name": "Борове",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        25.854162,
+        51.61769
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Зарічненська селищна громада",
+        "settlement": "Борове",
+        "katotth": "UA56020070030079549"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "17",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-17 1806",
+      "matchedParishIds": [
+        "9e892ea2"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.09
+    },
+    {
+      "id": "9e08b1ad",
+      "name": "Більська Воля",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        25.812285,
+        51.456944
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Вараська міська громада",
+        "settlement": "Більська Воля",
+        "katotth": "UA56020030040055840"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "6",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-6 1806",
+      "matchedParishIds": [
+        "1f290193"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.1
+    },
+    {
+      "id": "6e754d58",
+      "name": "Володимирець",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.141245,
+        51.420193
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Володимирецька селищна громада",
+        "settlement": "Володимирець",
+        "katotth": "UA56020050010068590"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "22",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-22 1806",
+      "matchedParishIds": [
+        "5d119451"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.15
+    },
+    {
+      "id": "5010648f",
+      "name": "Вілька Галузійська",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        25.690434,
+        51.43203
+      ],
+      "inRivneOblast": true,
+      "status": "rivne_missing",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Вараська міська громада",
+        "settlement": "Березина"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "23",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-23 1806",
+      "locationNote": "За зворотним геокодуванням OSM (поблизу с. Березина)"
+    },
+    {
+      "id": "fd9beaff",
+      "name": "Кураш",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.523319,
+        51.448821
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Дубровицька міська громада",
+        "settlement": "Кураш",
+        "katotth": "UA56080070200022266"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "26",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-26 1806",
+      "matchedParishIds": [
+        "1b1adf1c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.11
+    },
+    {
+      "id": "c293cdea",
+      "name": "Рафалівка",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        25.994834,
+        51.306061
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Рафалівська селищна громада",
+        "settlement": "Рафалівка",
+        "katotth": "UA56020150010083249"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "48",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-48 1806",
+      "matchedParishIds": [
+        "5d378827"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.39
+    },
+    {
+      "id": "27bb72fd",
+      "name": "Ремчиці",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.508816,
+        51.404927
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Ремчиці",
+        "katotth": "UA56080170270068673"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "51",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-51 1806",
+      "matchedParishIds": [
+        "eb536626"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 2.72
+    },
+    {
+      "id": "1908166e",
+      "name": "Степангород",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.180116,
+        51.627538
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Володимирецька селищна громада",
+        "settlement": "Степангород",
+        "katotth": "UA56020050200032275"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "57",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-57 1806",
+      "affiliatedToParishIds": [
+        "df40f0a4"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "d936ff7e",
+      "name": "Стрільськ",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.65248,
+        51.432256
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Стрільськ",
+        "katotth": "UA56080170290093057"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "54",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-54 1806",
+      "matchedParishIds": [
+        "09702f32"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.58
+    },
+    {
+      "id": "b2e0f853",
+      "name": "Тутовичі",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.360764,
+        51.349957
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Тутовичі",
+        "katotth": "UA56080170310033569"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "71",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-71 1806",
+      "matchedParishIds": [
+        "f7e3781a"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.71
+    },
+    {
+      "id": "6d09592c",
+      "name": "Хиночі",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.14565,
+        51.571881
+      ],
+      "inRivneOblast": true,
+      "status": "rivne_missing",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Володимирецька селищна громада",
+        "settlement": "Хиночі",
+        "katotth": "UA56020050210022669"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "75",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-75 1806"
+    },
+    {
+      "id": "5b52c7ea",
+      "name": "Цепцевичі",
+      "consistoryBoard": "Луцьке духовне правління",
+      "coordinates": [
+        26.398677,
+        51.383218
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Вараський район",
+        "hromada": "Антонівська сільська громада",
+        "settlement": "Великі Цепцевичі",
+        "katotth": "UA56020010020030944"
+      },
+      "cases": [
+        {
+          "archive": "ДАВоО",
+          "fond": "370",
+          "opys": "1",
+          "sprava": "78",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАВоО 370-1-78 1806",
+      "matchedParishIds": [
+        "9a113dd1"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 1.01,
+      "note": "Відповідає с. Великі Цепцевичі (1.01 км)"
+    },
+    {
+      "id": "b51c535e",
+      "name": "Губків",
+      "consistoryBoard": "Новоград-Волинське духовне правління",
+      "coordinates": [
+        27.052799,
+        50.82832
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Соснівська селищна громада",
+        "settlement": "Губків",
+        "katotth": "UA56060490070012834"
+      },
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "8",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 345-1-8 1806",
+      "matchedParishIds": [
+        "2abd18b6"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.3,
+      "note": "Точка Новоград-Волинського дух. правління (ДАЖО)"
+    },
+    {
+      "id": "ab872805",
+      "name": "Жадківка",
+      "consistoryBoard": "Новоград-Волинське духовне правління",
+      "coordinates": [
+        27.151834,
+        50.601334
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Жадківка",
+        "katotth": "UA56060310120069754"
+      },
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "9",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 345-1-9 1806",
+      "affiliatedToParishIds": [
+        "29cdc024"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "f80a9848",
+      "name": "Сторожів",
+      "consistoryBoard": "Новоград-Волинське духовне правління",
+      "coordinates": [
+        27.264861,
+        50.718908
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Сторожів",
+        "katotth": "UA56060310290016947"
+      },
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "42",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 345-1-42 1806",
+      "matchedParishIds": [
+        "6e7a99e6"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.29
+    },
+    {
+      "id": "815d81f9",
+      "name": "Тиранівка",
+      "consistoryBoard": "Новоград-Волинське духовне правління",
+      "coordinates": [
+        27.639215,
+        50.068423
+      ],
+      "inRivneOblast": false,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Хмельницька область",
+        "rayon": "Шепетівський район",
+        "hromada": "Полонська міська громада",
+        "settlement": "Прислуч",
+        "katotth": "UA68060210250081955"
+      },
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "45",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 345-1-45 1806",
+      "matchedParishIds": [
+        "ee566a57"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.4
+    },
+    {
+      "id": "7ab93c10",
+      "name": "Івачків",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.322861,
+        50.471015
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Здовбицька сільська громада",
+        "settlement": "Івачків",
+        "katotth": "UA56060230080065188"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "9",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-9 1806;",
+      "matchedParishIds": [
+        "fdf33b23"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.85
+    },
+    {
+      "id": "1d1d1204",
+      "name": "Дуліби",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.751997,
+        50.526386
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Дуліби",
+        "katotth": "UA56060170120051262"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "3",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-3 1806;",
+      "affiliatedToParishIds": [
+        "2ee8f931",
+        "c73ae090"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "844dc6a9",
+      "name": "Жаврів",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.71165,
+        50.508334
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Жаврів",
+        "katotth": "UA56060170130061424"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "6",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-6 1806;",
+      "matchedParishIds": [
+        "1d379a7b"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.68
+    },
+    {
+      "id": "38b95b66",
+      "name": "Жемелинці",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.40841,
+        49.974051
+      ],
+      "inRivneOblast": false,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Хмельницька область",
+        "rayon": "Шепетівський район",
+        "hromada": "Білогірська селищна громада",
+        "settlement": "Жемелинці",
+        "katotth": "UA68060030170082744"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "5",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-5 1806;",
+      "matchedParishIds": [
+        "322d89d7"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.33
+    },
+    {
+      "id": "8ca5c423",
+      "name": "Залісся",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.188805,
+        50.417728
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Здовбицька сільська громада",
+        "settlement": "Залісся",
+        "katotth": "UA56060230060039256"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "7",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-7 1806;",
+      "affiliatedToParishIds": [
+        "3316a162",
+        "e05e5e15",
+        "8783fd1d"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "89e5736f",
+      "name": "Красносілля",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.699302,
+        50.6402
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Красносілля",
+        "katotth": "UA56060170150015437"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "16",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-16 1806;",
+      "affiliatedToParishIds": [
+        "252067d8"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "ca7ba98d",
+      "name": "Курозвани",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.737101,
+        50.573535
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Курозвани",
+        "katotth": "UA56060170170047259"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "13",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-13 1806;",
+      "affiliatedToParishIds": [
+        "924ec6dc"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "633a30f0",
+      "name": "Лючин",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.433843,
+        50.315648
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Острозька міська громада",
+        "settlement": "Лючин",
+        "katotth": "UA56060450290069366"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "18",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-18 1806;",
+      "affiliatedToParishIds": [
+        "c90bdfb4",
+        "379b3340"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "7b139c38",
+      "name": "Ляхів",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.316326,
+        50.240868
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Острозька міська громада",
+        "settlement": "Кутянка",
+        "katotth": "UA56060450270020307"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "17",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-17 1806;",
+      "matchedParishIds": [
+        "d1391125"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.43
+    },
+    {
+      "id": "8d9c95aa",
+      "name": "Майків",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.787831,
+        50.51794
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Майків",
+        "katotth": "UA56060170200099545"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "19",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-19 1806;",
+      "matchedParishIds": [
+        "2ee8f931"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.65
+    },
+    {
+      "id": "73b8b8ca",
+      "name": "Черниця",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.997266,
+        50.566336
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Черниця",
+        "katotth": "UA56060310340056720"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "24",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-24 1806;",
+      "matchedParishIds": [
+        "7fde802c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.12
+    },
+    {
+      "id": "05f5d99e",
+      "name": "Іваничі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.363493,
+        50.888712
+      ],
+      "inRivneOblast": true,
+      "status": "rivne_missing",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Головинська сільська громада",
+        "settlement": "Іваничі",
+        "katotth": "UA56060130070051829"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "107",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-107 1806;"
+    },
+    {
+      "id": "22bcd3b3",
+      "name": "Балашівка",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.960807,
+        50.998405
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Балашівка",
+        "katotth": "UA56060030030041943"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "2",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-2 1806",
+      "matchedParishIds": [
+        "b3189dad"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.16
+    },
+    {
+      "id": "a17c05ee",
+      "name": "Бармаки",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.304197,
+        50.640474
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Шпанівська сільська громада",
+        "settlement": "Бармаки",
+        "katotth": "UA56060510020064465"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "1",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-1 1806",
+      "affiliatedToParishIds": [
+        "d5b7a560"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "9c598eff",
+      "name": "Басів Кут",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.245586,
+        50.602844
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Рівненська міська громада",
+        "settlement": "Рівне",
+        "katotth": "UA56060470010041018"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "3",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-3 1806",
+      "matchedParishIds": [
+        "6a1b6c4c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.91,
+      "note": "с. Басів Кут, нині мікрорайон м. Рівне"
+    },
+    {
+      "id": "491bd558",
+      "name": "Березне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.7526,
+        51.000402
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Березне",
+        "katotth": "UA56060030010049126"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "8",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-8 1806",
+      "matchedParishIds": [
+        "cbb0ffed"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.35
+    },
+    {
+      "id": "d394aa92",
+      "name": "Бечаль",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.118549,
+        50.879047
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Деражненська сільська громада",
+        "settlement": "Бичаль",
+        "katotth": "UA56060190020093681"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "4",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-4 1806",
+      "matchedParishIds": [
+        "2cbc9273"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.12
+    },
+    {
+      "id": "e3af97b0",
+      "name": "Бистричі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.919961,
+        50.870676
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Бистричі",
+        "katotth": "UA56060030040058279"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "7",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-7 1806",
+      "matchedParishIds": [
+        "54e969bd"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 2.16,
+      "note": "Точка Рівненського дух. правління (ДАРО)"
+    },
+    {
+      "id": "4afe1632",
+      "name": "Богдашів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.216378,
+        50.525855
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Здолбунівська міська громада",
+        "settlement": "Богдашів",
+        "katotth": "UA56060250020080082"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "6",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-6 1806",
+      "affiliatedToParishIds": [
+        "d546a26c",
+        "87b09f01"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "6cb7cc07",
+      "name": "Бронники",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.090616,
+        50.705959
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Городоцька сільська громада",
+        "settlement": "Бронники",
+        "katotth": "UA56060150030034787"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "5",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-5 1806",
+      "matchedParishIds": [
+        "97d6a4d3"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.54
+    },
+    {
+      "id": "4a545ebe",
+      "name": "Велика Клецька",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        27.096062,
+        50.740803
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Велика Клецька",
+        "katotth": "UA56060310040062958"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "9",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-9 1806",
+      "matchedParishIds": [
+        "6eb4d331"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.29
+    },
+    {
+      "id": "9d490d73",
+      "name": "Велика Любаша",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.368537,
+        50.952991
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Велика Любаша",
+        "katotth": "UA56060350030078740"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "12",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-12 1806",
+      "matchedParishIds": [
+        "8c978466"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.82
+    },
+    {
+      "id": "597f1766",
+      "name": "Велике Вербче",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.249668,
+        51.210178
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Велике Вербче",
+        "katotth": "UA56080170040059239"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "10",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-10 1806",
+      "matchedParishIds": [
+        "1c846794"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.92
+    },
+    {
+      "id": "9565fd48",
+      "name": "Воскодави",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.643755,
+        50.653794
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Воскодави",
+        "katotth": "UA56060170070083426"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "11",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-11 1806",
+      "affiliatedToParishIds": [
+        "c08aef8c"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "0e56856e",
+      "name": "Глинки",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.404138,
+        50.580533
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Білокриницька сільська громада",
+        "settlement": "Глинки",
+        "katotth": "UA56060050030041130"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "25",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-25 1806",
+      "affiliatedToParishIds": [
+        "bc715f43"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "2503c8c2",
+      "name": "Глинськ",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.136554,
+        50.522632
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Здолбунівська міська громада",
+        "settlement": "Глинськ",
+        "katotth": "UA56060250030036415"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "14",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-14 1806",
+      "matchedParishIds": [
+        "d3218e54"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.38
+    },
+    {
+      "id": "e07dc761",
+      "name": "Головин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.30031,
+        50.891818
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Головинська сільська громада",
+        "settlement": "Головин",
+        "katotth": "UA56060130010092630"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "24",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-24 1806",
+      "matchedParishIds": [
+        "deb09f86"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.68
+    },
+    {
+      "id": "0565136d",
+      "name": "Голубне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.68912,
+        50.899959
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Голубне",
+        "katotth": "UA56060030120064814"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "18",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-18 1806",
+      "matchedParishIds": [
+        "13b90ecc"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.84
+    },
+    {
+      "id": "9caade2d",
+      "name": "Гориньград",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.50375,
+        50.660838
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Білокриницька сільська громада",
+        "settlement": "Гориньград Перший",
+        "katotth": "UA56060050050070954"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "20",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-20 1806",
+      "matchedParishIds": [
+        "b01ee7c9"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.33
+    },
+    {
+      "id": "fc0f24ab",
+      "name": "Городище",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.365544,
+        50.638521
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Білокриницька сільська громада",
+        "settlement": "Городище",
+        "katotth": "UA56060050060082527"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "19",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-19 1806",
+      "matchedParishIds": [
+        "c7877a52"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.84
+    },
+    {
+      "id": "5a508d7e",
+      "name": "Городок",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.170466,
+        50.687605
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Городоцька сільська громада",
+        "settlement": "Городок",
+        "katotth": "UA56060150010031251"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "21",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-21 1806",
+      "matchedParishIds": [
+        "b59980d8"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.33
+    },
+    {
+      "id": "379ae834",
+      "name": "Грабів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.100356,
+        50.718801
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Зорянська сільська громада",
+        "settlement": "Грабів",
+        "katotth": "UA56060270040067562"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "17",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-17 1806",
+      "matchedParishIds": [
+        "7f54b61c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.65
+    },
+    {
+      "id": "3596eebb",
+      "name": "Грушвиця",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.033008,
+        50.550681
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Великоомелянська сільська громада",
+        "settlement": "Грушвиця Перша",
+        "katotth": "UA56060110040024290"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "26",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-26 1806",
+      "matchedParishIds": [
+        "6aec1b43"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.62
+    },
+    {
+      "id": "60b46338",
+      "name": "Губків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        27.044333,
+        50.827783
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Соснівська селищна громада",
+        "settlement": "Губків",
+        "katotth": "UA56060490070012834"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "23",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-23 1806",
+      "matchedParishIds": [
+        "2abd18b6"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.3,
+      "note": "Точка Рівненського дух. правління (ДАРО)"
+    },
+    {
+      "id": "ed85526b",
+      "name": "Гуменники",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.966961,
+        50.62371
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Гуменники",
+        "katotth": "UA56060210040028207"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "22",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-22 1806",
+      "affiliatedToParishIds": [
+        "ce800c74"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "47bdbddd",
+      "name": "Даничів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.99004,
+        50.661566
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Даничів",
+        "katotth": "UA56060310100016326"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "31",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-31 1806",
+      "matchedParishIds": [
+        "258aed62"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.85
+    },
+    {
+      "id": "5c52b638",
+      "name": "Деражне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.039818,
+        50.861518
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Деражненська сільська громада",
+        "settlement": "Деражне",
+        "katotth": "UA56060190010045733"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "32",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "33",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-32 1806;ДАРО 381-1-33 1806;",
+      "matchedParishIds": [
+        "361c4abb"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.67
+    },
+    {
+      "id": "7f03044d",
+      "name": "Дерев'яне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.931337,
+        50.743297
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Зорянська сільська громада",
+        "settlement": "Дерев’яне",
+        "katotth": "UA56060270050090361"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "28",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-28 1806",
+      "matchedParishIds": [
+        "bcda5e6d"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.61
+    },
+    {
+      "id": "f29e951b",
+      "name": "Диків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.975911,
+        50.70836
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Зорянська сільська громада",
+        "settlement": "Диків",
+        "katotth": "UA56060270060055254"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "29",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-29 1806",
+      "affiliatedToParishIds": [
+        "4845a013",
+        "f0d2895d"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "969a8dc0",
+      "name": "Дроздів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.553636,
+        50.648039
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Дроздів",
+        "katotth": "UA56060170100091167"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "30",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-30 1806",
+      "matchedParishIds": [
+        "d63e5491"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.39
+    },
+    {
+      "id": "f4f0b739",
+      "name": "Дюксин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.097906,
+        50.828293
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Деражненська сільська громада",
+        "settlement": "Дюксин",
+        "katotth": "UA56060190040051073"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "27",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-27 1806",
+      "matchedParishIds": [
+        "fad846a7"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.32
+    },
+    {
+      "id": "2222d8dc",
+      "name": "Жалин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.302205,
+        50.960951
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Жалин",
+        "katotth": "UA56060350080075979"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "34",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-34 1806;",
+      "affiliatedToParishIds": [
+        "214691b9"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "9f1dfc60",
+      "name": "Забороль",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.344369,
+        50.696288
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Олександрійська сільська громада",
+        "settlement": "Забороль",
+        "katotth": "UA56060430040019540"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "35",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-35 1806;",
+      "matchedParishIds": [
+        "5dc0d1ef"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.23
+    },
+    {
+      "id": "2799aa80",
+      "name": "Зносичі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.694369,
+        51.21318
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Немовицька сільська громада",
+        "settlement": "Зносичі",
+        "katotth": "UA56080130030037859"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "37",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-37 1806;",
+      "affiliatedToParishIds": [
+        "2199dd3f"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "7a60c626",
+      "name": "Золотіїв",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.239938,
+        50.64685
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Рівненська міська громада",
+        "settlement": "Рівне"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "38",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-38 1806;",
+      "affiliatedToParishIds": [
+        "0b66f994",
+        "990fb714"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії",
+      "locationNote": "Історичне село / мікрорайон м. Рівне (Північний)"
+    },
+    {
+      "id": "5afbc645",
+      "name": "Кам'яне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.777585,
+        51.217355
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Вирівська сільська громада",
+        "settlement": "Кам’яне-Случанське",
+        "katotth": "UA56080030050074863"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "42",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-42 1806;",
+      "matchedParishIds": [
+        "e6e2409e"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.46
+    },
+    {
+      "id": "c0efc678",
+      "name": "Караєвичі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.163502,
+        50.712206
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Городоцька сільська громада",
+        "settlement": "Караєвичі",
+        "katotth": "UA56060150040058779"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "53",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-53 1806",
+      "matchedParishIds": [
+        "58fe694f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.96
+    },
+    {
+      "id": "e2c95ea9",
+      "name": "Клевань",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.029804,
+        50.745765
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Клеванська селищна громада",
+        "settlement": "Клевань",
+        "katotth": "UA56060290010049434"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "52",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-52 1806",
+      "matchedParishIds": [
+        "f0d2895d"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.65
+    },
+    {
+      "id": "685bba66",
+      "name": "Князь-село",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.781156,
+        51.11294
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Князівка",
+        "katotth": "UA56060030200098329"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "46",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "47",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "49",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-46 1806; ДАРО 381-1-47 1806; ДАРО 381-1-49 1806;",
+      "matchedParishIds": [
+        "1cfca1d6"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 0.15,
+      "note": "Історична назва с. Князівка (у каталозі: «Князьсело (Князівка)»)"
+    },
+    {
+      "id": "bcea6bc2",
+      "name": "Козлин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.424264,
+        50.721313
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Олександрійська сільська громада",
+        "settlement": "Козлин",
+        "katotth": "UA56060430050013499"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "44",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-44 1806;",
+      "matchedParishIds": [
+        "fe08fdbd"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.58
+    },
+    {
+      "id": "9cec911d",
+      "name": "Коловерти",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.950563,
+        50.712309
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Коловерти",
+        "katotth": "UA56060310170028751"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "54",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-54 1806",
+      "matchedParishIds": [
+        "c9243115"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 2.16
+    },
+    {
+      "id": "38e5f010",
+      "name": "Колоденка",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.320159,
+        50.579709
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корнинська сільська громада",
+        "settlement": "Колоденка",
+        "katotth": "UA56060330030079633"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "43",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-43 1806;",
+      "matchedParishIds": [
+        "529d841d"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.22
+    },
+    {
+      "id": "8a8ecd69",
+      "name": "Коптовичі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.294542,
+        50.735301
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Олександрійська сільська громада",
+        "settlement": "Волошки"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "51",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-51 1806",
+      "affiliatedToParishIds": [
+        "6d1ddb30"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії",
+      "locationNote": "За зворотним геокодуванням OSM (поблизу с. Волошки)"
+    },
+    {
+      "id": "6d6f2cd6",
+      "name": "Корост",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.336815,
+        51.204645
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Корост",
+        "katotth": "UA56080170150060667"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "48",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-48 1806",
+      "affiliatedToParishIds": [
+        "58c03a08"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "3e584267",
+      "name": "Коростятин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.677082,
+        50.668068
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Малинівка",
+        "katotth": "UA56060170210061934"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "39",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-39 1806;",
+      "matchedParishIds": [
+        "c08aef8c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.53
+    },
+    {
+      "id": "ff3c606d",
+      "name": "Космачів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.33813,
+        51.010438
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Космачів",
+        "katotth": "UA56060350130069206"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "40",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-40 1806;",
+      "affiliatedToParishIds": [
+        "8c978466"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "b4b8cf06",
+      "name": "Кривичі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.07224,
+        50.633439
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Кривичі",
+        "katotth": "UA56060210080045544"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "50",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-50 1806",
+      "affiliatedToParishIds": [
+        "e66798c9"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "5745b82d",
+      "name": "Кричильськ",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.360612,
+        51.246826
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Кричильськ",
+        "katotth": "UA56080170170063443"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "41",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-41 1806;",
+      "matchedParishIds": [
+        "58c03a08"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.78
+    },
+    {
+      "id": "b292bfde",
+      "name": "Кустин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.304419,
+        50.701938
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Олександрійська сільська громада",
+        "settlement": "Кустин",
+        "katotth": "UA56060430060010885"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "45",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-45 1806;",
+      "matchedParishIds": [
+        "6d1ddb30"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.72
+    },
+    {
+      "id": "8b4885e6",
+      "name": "Липки",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.761519,
+        50.6779
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Липки",
+        "katotth": "UA56060170180011054"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "57",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-57 1806;",
+      "matchedParishIds": [
+        "06d14776"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.52
+    },
+    {
+      "id": "0443fc1c",
+      "name": "Любиковичі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.606187,
+        51.484116
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Любиковичі",
+        "katotth": "UA56080170180045593"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "56",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-56 1806;",
+      "matchedParishIds": [
+        "2b716c5e"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.01
+    },
+    {
+      "id": "402a957b",
+      "name": "Люхча",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.616334,
+        51.381862
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Сарненська міська громада",
+        "settlement": "Люхча",
+        "katotth": "UA56080170190036745"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "55",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-55 1806;",
+      "matchedParishIds": [
+        "d556830c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.87
+    },
+    {
+      "id": "9c13bf93",
+      "name": "Макотерти",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.014107,
+        50.645442
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Макотерти",
+        "katotth": "UA56060210090047476"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "64",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-64 1806;",
+      "affiliatedToParishIds": [
+        "ae167f75"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "4dec9061",
+      "name": "Мала Любаша",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.518353,
+        50.833454
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Малолюбашанська сільська громада",
+        "settlement": "Мала Любаша",
+        "katotth": "UA56060390010080720"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "59",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-59 1806;",
+      "matchedParishIds": [
+        "00c48691"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.65
+    },
+    {
+      "id": "14ba7339",
+      "name": "Мале Селище",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.602139,
+        50.814591
+      ],
+      "inRivneOblast": true,
+      "status": "rivne_missing",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Малолюбашанська сільська громада",
+        "settlement": null
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "65",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-65 1806;",
+      "locationNote": "Координати точки у Малолюбашанській громаді; потребує уточнення (окрема справа від ДАРО 381-1-66)"
+    },
+    {
+      "id": "8af6c7ae",
+      "name": "Мале Селище",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.892785,
+        51.19662
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Вирівська сільська громада",
+        "settlement": "Селище",
+        "katotth": "UA56080030070064931"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "66",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-66 1806;",
+      "matchedParishIds": [
+        "b9629bc0"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 1.94,
+      "note": "Відповідає с. Селище Вирівської громади (у каталозі: «Селище (Селища Малі)»)"
+    },
+    {
+      "id": "e38b2a79",
+      "name": "Малий Житин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.341307,
+        50.674024
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Шпанівська сільська громада",
+        "settlement": "Малий Житин",
+        "katotth": "UA56060510060020594"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "63",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-63 1806;",
+      "matchedParishIds": [
+        "d5b7a560"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.41
+    },
+    {
+      "id": "2739009d",
+      "name": "Межирічі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.864719,
+        50.65526
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Великомежиріцька сільська громада",
+        "settlement": "Великі Межирічі",
+        "katotth": "UA56060090010093960"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "60",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "61",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-60 1806; ДАРО 381-1-61 1806;",
+      "matchedParishIds": [
+        "ebae374f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.52
+    },
+    {
+      "id": "8568825d",
+      "name": "Милостів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.002634,
+        50.625539
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Милостів",
+        "katotth": "UA56060210110063918"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "62",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-62 1806;",
+      "matchedParishIds": [
+        "ce800c74"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.08
+    },
+    {
+      "id": "68d53f24",
+      "name": "Моквин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.799766,
+        50.952122
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Моквин",
+        "katotth": "UA56060030250082899"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "58",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-58 1806;",
+      "matchedParishIds": [
+        "f6e83f74"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.46
+    },
+    {
+      "id": "c949da7b",
+      "name": "Невірків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.83214,
+        50.705697
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Великомежиріцька сільська громада",
+        "settlement": "Невірків",
+        "katotth": "UA56060090120017456"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "67",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-67 1806;",
+      "matchedParishIds": [
+        "a9a3b488"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.2
+    },
+    {
+      "id": "0f0f7adc",
+      "name": "Новий Тучин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.570508,
+        50.702084
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Тучин",
+        "katotth": "UA56060170360032607"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "69",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-69 1806;",
+      "matchedParishIds": [
+        "258816e6"
+      ],
+      "matchMethod": "historical_part_of_settlement",
+      "distanceKm": 0.25,
+      "note": "Історична частина м-ка Тучин (0.25 км)"
+    },
+    {
+      "id": "cdd7d231",
+      "name": "Пересопниця",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.989295,
+        50.672136
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Пересопниця",
+        "katotth": "UA56060210130036191"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "73",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-73 1806;",
+      "matchedParishIds": [
+        "ae167f75"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.59
+    },
+    {
+      "id": "ffdb79b9",
+      "name": "Погорілівка",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.811826,
+        50.846833
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Поліське",
+        "katotth": "UA56060030300088827"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "72",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-72 1806;",
+      "matchedParishIds": [
+        "ad8d7d19"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 0.13,
+      "note": "Історична назва с. Поліське (у каталозі: «Погорілівка (Поліське)»)"
+    },
+    {
+      "id": "b6dd2251",
+      "name": "Поляни",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.651107,
+        51.055968
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Малинська сільська громада",
+        "settlement": "Поляни",
+        "katotth": "UA56060370050076530"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "71",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-71 1806;",
+      "matchedParishIds": [
+        "aea53ebe"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.04
+    },
+    {
+      "id": "6503c94f",
+      "name": "Понебель",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.133355,
+        50.681712
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Городоцька сільська громада",
+        "settlement": "Понебель",
+        "katotth": "UA56060150090065535"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "74",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-74 1806;",
+      "matchedParishIds": [
+        "dfdfb13f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.05
+    },
+    {
+      "id": "f2b6a518",
+      "name": "Пустомити",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.712708,
+        50.720751
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Пустомити",
+        "katotth": "UA56060170290087128"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "70",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-70 1806;",
+      "matchedParishIds": [
+        "3fd82c49"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.23
+    },
+    {
+      "id": "30c63797",
+      "name": "Пісків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.464056,
+        50.946958
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Пісків",
+        "katotth": "UA56060350240078347"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "75",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-75 1806;",
+      "matchedParishIds": [
+        "fa93eb6f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.63
+    },
+    {
+      "id": "3748eb69",
+      "name": "Рогачів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.135081,
+        50.701429
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Городоцька сільська громада",
+        "settlement": "Рогачів",
+        "katotth": "UA56060150100099021"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "80",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-80 1806;",
+      "affiliatedToParishIds": [
+        "58fe694f",
+        "dfdfb13f",
+        "4cf81d01"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "6f3d6a35",
+      "name": "Рівне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.250308,
+        50.619838
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Рівненська міська громада",
+        "settlement": "Рівне",
+        "katotth": "UA56060470010041018"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "77",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "79",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-77 1806; ДАРО 381-1-79 1806;",
+      "matchedParishIds": [
+        "898db4fb",
+        "990fb714",
+        "20f2f9c3"
+      ],
+      "matchMethod": "settlement_multiple_parishes",
+      "distanceKm": 0.08,
+      "note": "У населеному пункті в каталозі кілька православних парафій — уточнення конкретної церкви потребує перегляду справи"
+    },
+    {
+      "id": "16b7d9a0",
+      "name": "Річиця",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.519648,
+        50.734773
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Річиця",
+        "katotth": "UA56060170300075009"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "77",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-77 1806;",
+      "matchedParishIds": [
+        "22a33988"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.51
+    },
+    {
+      "id": "ffd87d2e",
+      "name": "Самостріли",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.911645,
+        50.610261
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Великомежиріцька сільська громада",
+        "settlement": "Самостріли",
+        "katotth": "UA56060090130016847"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "81",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-81 1806;",
+      "matchedParishIds": [
+        "1b04c54b"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.68
+    },
+    {
+      "id": "429430e8",
+      "name": "Сморжів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.985115,
+        50.731428
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Зорянська сільська громада",
+        "settlement": "Сморжів",
+        "katotth": "UA56060270130077459"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "82",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-82 1806;",
+      "matchedParishIds": [
+        "4845a013"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.41
+    },
+    {
+      "id": "9e1170c7",
+      "name": "Ставки",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.141963,
+        50.657599
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Городоцька сільська громада",
+        "settlement": "Ставки",
+        "katotth": "UA56060150120031601"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "91",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-91 1806;",
+      "affiliatedToParishIds": [
+        "dfdfb13f"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "712e231c",
+      "name": "Старий Тучин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.568445,
+        50.694516
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Тучин",
+        "katotth": "UA56060170360032607"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "88",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-88 1806;",
+      "matchedParishIds": [
+        "258816e6"
+      ],
+      "matchMethod": "historical_part_of_settlement",
+      "distanceKm": 0.63,
+      "note": "Історична частина м-ка Тучин (0.63 км)"
+    },
+    {
+      "id": "38830059",
+      "name": "Степань",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.310635,
+        51.135148
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Степанська селищна громада",
+        "settlement": "Степань",
+        "katotth": "UA56080210010085738"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "83",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "85",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "87",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "89",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-83 1806;ДАРО 381-1-85 1806;ДАРО 381-1-87 1806;ДАРО 381-1-89 1806;",
+      "matchedParishIds": [
+        "cbf19f95",
+        "1c0bc502"
+      ],
+      "matchMethod": "settlement_multiple_parishes",
+      "distanceKm": 0.4,
+      "note": "У населеному пункті в каталозі кілька православних парафій — уточнення конкретної церкви потребує перегляду справи"
+    },
+    {
+      "id": "bb1794b0",
+      "name": "Стовпин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.90995,
+        50.638427
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Великомежиріцька сільська громада",
+        "settlement": "Стовпин",
+        "katotth": "UA56060090150094155"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "92",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-92 1806;",
+      "matchedParishIds": [
+        "8c05e1d1"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.46
+    },
+    {
+      "id": "9a6c0aad",
+      "name": "Студинь",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.179081,
+        51.04384
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Великий Стидин",
+        "katotth": "UA56060350050049965"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "86",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-86 1806;",
+      "matchedParishIds": [
+        "2e0622b8"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 1.25,
+      "note": "Варіант написання назви с. Великий Стидин (1.25 км)"
+    },
+    {
+      "id": "63521d3d",
+      "name": "Сухівці",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.864998,
+        50.650352
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Зорянська сільська громада",
+        "settlement": "Сухівці",
+        "katotth": "UA56060270150079172"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "90",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-90 1806;",
+      "matchedParishIds": [
+        "cd49e00c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.73
+    },
+    {
+      "id": "b4bdc5b2",
+      "name": "Сінне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.642167,
+        50.710475
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Гощанська селищна громада",
+        "settlement": "Садове",
+        "katotth": "UA56060170320059514"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "84",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-84 1806;",
+      "matchedParishIds": [
+        "ce45b619"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.24
+    },
+    {
+      "id": "7572a955",
+      "name": "Тинне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.766571,
+        51.169223
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Немовицька сільська громада",
+        "settlement": "Тинне",
+        "katotth": "UA56080130050020183"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "95",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-95 1806;",
+      "matchedParishIds": [
+        "2199dd3f"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.57,
+      "note": "с. Тинне, Сарненський район"
+    },
+    {
+      "id": "ce337170",
+      "name": "Тинне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.191011,
+        50.603268
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Рівненська міська громада",
+        "settlement": "Рівне",
+        "katotth": "UA56060470010041018"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "93",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-93 1806;",
+      "matchedParishIds": [
+        "0b66f994"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 4.63,
+      "note": "с. Тинне, нині мікрорайон м. Рівне"
+    },
+    {
+      "id": "7774e85d",
+      "name": "Тростянець",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.247788,
+        51.027805
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Тростянець",
+        "katotth": "UA56060350270093559"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "94",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-94 1806;",
+      "affiliatedToParishIds": [
+        "c12cd201",
+        "cbf19f95"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "09847130",
+      "name": "Устя",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        27.206927,
+        50.790332
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Корецька міська громада",
+        "settlement": "Устя",
+        "katotth": "UA56060310310040188"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "96",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-96 1806;",
+      "affiliatedToParishIds": [
+        "3a154ab4",
+        "6eb4d331"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "a2e58501",
+      "name": "Холопи",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.833178,
+        50.925277
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Хотин"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "99",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-99 1806;",
+      "affiliatedToParishIds": [
+        "e489cdb7"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії",
+      "locationNote": "За зворотним геокодуванням OSM (поблизу с. Хотин Березнівської громади)"
+    },
+    {
+      "id": "cd82602e",
+      "name": "Хотин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.851338,
+        50.95101
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Хотин",
+        "katotth": "UA56060030340057233"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "97",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-97 1806;",
+      "matchedParishIds": [
+        "e489cdb7"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.35,
+      "note": "с. Хотин, Рівненський район (кол. Костопільський пов.)"
+    },
+    {
+      "id": "5c95b7f8",
+      "name": "Хоцинь",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.225048,
+        50.706703
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Шпанівська сільська громада",
+        "settlement": "Хотин",
+        "katotth": "UA56060510090060047"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "98",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-98 1806;",
+      "matchedParishIds": [
+        "dfb5e032"
+      ],
+      "matchMethod": "historical_alias_and_coords",
+      "distanceKm": 0.28,
+      "note": "Історична форма назви с. Хотин Шпанівської громади (0.28 км)"
+    },
+    {
+      "id": "1f6cf448",
+      "name": "Чудель",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.728702,
+        51.254921
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Сарненський район",
+        "hromada": "Вирівська сільська громада",
+        "settlement": "Чудель",
+        "katotth": "UA56080030100066251"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "100",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-100 1806;",
+      "matchedParishIds": [
+        "4b2fc50b"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.94
+    },
+    {
+      "id": "c4e1ef88",
+      "name": "Шостаків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.991503,
+        50.657717
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Шостаків",
+        "katotth": "UA56060210160052217"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "105",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-105 1806;",
+      "affiliatedToParishIds": [
+        "ae167f75"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії"
+    },
+    {
+      "id": "8ea95e30",
+      "name": "Шпаків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        25.953408,
+        50.595863
+      ],
+      "inRivneOblast": true,
+      "status": "affiliated_settlement_only",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Великий Шпаків"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "103",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-103 1806;",
+      "affiliatedToParishIds": [
+        "3d006e76"
+      ],
+      "note": "Окремої православної церкви в каталозі немає; населений пункт згадується як приписний до парафії",
+      "locationNote": "За зворотним геокодуванням OSM (с. Великий Шпаків)"
+    },
+    {
+      "id": "6ae29587",
+      "name": "Шпанів",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.257197,
+        50.666335
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Шпанівська сільська громада",
+        "settlement": "Шпанів",
+        "katotth": "UA56060510010079884"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "104",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-104 1806;",
+      "matchedParishIds": [
+        "b2289c1c"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.97
+    },
+    {
+      "id": "8805e91f",
+      "name": "Шубків",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.524931,
+        50.703539
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Білокриницька сільська громада",
+        "settlement": "Шубків",
+        "katotth": "UA56060050110023332"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "102",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-102 1806;",
+      "matchedParishIds": [
+        "a759c110"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 1.77
+    },
+    {
+      "id": "1ba83cca",
+      "name": "Щекичин",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.885663,
+        50.714888
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Великомежиріцька сільська громада",
+        "settlement": "Щекичин",
+        "katotth": "UA56060090160026652"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "101",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-101 1806;",
+      "matchedParishIds": [
+        "7b6f61a1"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.51
+    },
+    {
+      "id": "059e4596",
+      "name": "Яблунне",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.630919,
+        50.952405
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Березнівська міська громада",
+        "settlement": "Яблунне",
+        "katotth": "UA56060030350074916"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "109",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-109 1806;",
+      "matchedParishIds": [
+        "25abe220"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.17
+    },
+    {
+      "id": "cc125e5d",
+      "name": "Яполоть",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.254162,
+        50.986146
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Костопільська міська громада",
+        "settlement": "Яполоть",
+        "katotth": "UA56060350290057508"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "106",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-106 1806;",
+      "matchedParishIds": [
+        "214691b9"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.92
+    },
+    {
+      "id": "fd2ca7d6",
+      "name": "Ясининичі",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.089911,
+        50.625972
+      ],
+      "inRivneOblast": true,
+      "status": "matched_parish",
+      "modernLocation": {
+        "region": "Рівненська область",
+        "rayon": "Рівненський район",
+        "hromada": "Дядьковицька сільська громада",
+        "settlement": "Ясининичі",
+        "katotth": "UA56060210170097065"
+      },
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "108",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-108 1806;",
+      "matchedParishIds": [
+        "e66798c9"
+      ],
+      "matchMethod": "exact_church_settlement",
+      "distanceKm": 0.88
+    }
+  ],
+  "otherConfessionSettlements": [
+    {
+      "id": "ba265d74",
+      "name": "Берестечко",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.110111,
+        50.361324
+      ],
+      "inRivneOblast": false,
+      "modernLocation": {
+        "region": "Волинська область",
+        "rayon": "Луцький район",
+        "hromada": "Берестечківська міська громада",
+        "settlement": "Берестечко",
+        "katotth": "UA07080010010043939"
+      },
+      "relatedNonOrthodoxParishIds": [
+        "dedadd2a"
+      ],
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "1",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-1 1806",
+      "note": "У каталозі для цього населеного пункту представлені лише неправославні парафії"
+    },
+    {
+      "id": "8193062a",
+      "name": "Берездів",
+      "consistoryBoard": "Новоград-Волинське духовне правління",
+      "coordinates": [
+        27.121212,
+        50.455316
+      ],
+      "inRivneOblast": false,
+      "modernLocation": {
+        "region": "Хмельницька область",
+        "rayon": "Шепетівський район",
+        "hromada": "Берездівська сільська громада",
+        "settlement": "Берездів",
+        "katotth": "UA68060010010034051"
+      },
+      "relatedNonOrthodoxParishIds": [
+        "559cbe2a"
+      ],
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "2",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 345-1-2 1806",
+      "note": "У каталозі для цього населеного пункту представлені лише неправославні парафії"
+    },
+    {
+      "id": "c3d9f0ee",
+      "name": "Новоград-Волинський",
+      "consistoryBoard": "Новоград-Волинське духовне правління",
+      "coordinates": [
+        27.619537,
+        50.585658
+      ],
+      "inRivneOblast": false,
+      "modernLocation": {
+        "region": "Житомирська область",
+        "rayon": "Звягельський район",
+        "hromada": "Звягельська міська громада",
+        "settlement": "Звягель",
+        "katotth": "UA18080150010017476"
+      },
+      "relatedNonOrthodoxParishIds": [
+        "4bf02298"
+      ],
+      "cases": [
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "22",
+          "year": 1806,
+          "note": null
+        },
+        {
+          "archive": "ДАЖО",
+          "fond": "345",
+          "opys": "1",
+          "sprava": "23",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАЖО 345-1-22 та 23 1806",
+      "note": "У каталозі для цього населеного пункту представлені лише неправославні парафії"
+    },
+    {
+      "id": "a7897353",
+      "name": "Кунів",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.363892,
+        50.242523
+      ],
+      "inRivneOblast": false,
+      "modernLocation": {
+        "region": "Хмельницька область",
+        "rayon": "Шепетівський район",
+        "hromada": "Плужненська сільська громада",
+        "settlement": "Кунів",
+        "katotth": "UA68060190110047650"
+      },
+      "relatedNonOrthodoxParishIds": [
+        "dc1d6d2e"
+      ],
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "11",
+          "year": 1806,
+          "note": null
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-11 1806;",
+      "note": "У каталозі для с. Кунів (Кунев) представлена лише римо-католицька парафія"
+    }
+  ],
+  "unidentifiedNotes": [
+    {
+      "id": "eaf8dac4",
+      "name": "Неідентифіковані(Дуб.дух.прав.)",
+      "consistoryBoard": "Дубенське духовне правління",
+      "coordinates": [
+        25.759984,
+        50.409537
+      ],
+      "inRivneOblast": true,
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "367",
+          "opys": "1",
+          "sprava": "7",
+          "year": 1806,
+          "note": "с. Верба"
+        }
+      ],
+      "rawDescription": "ДАРО 367-1-7 1806( с. Верба)"
+    },
+    {
+      "id": "2fe9b2d9",
+      "name": "Неідентифіковані(Остр.дух.прав.)",
+      "consistoryBoard": "Острозьке духовне правління",
+      "coordinates": [
+        26.521176,
+        50.327149
+      ],
+      "inRivneOblast": true,
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "21",
+          "year": 1806,
+          "note": "Сепків"
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "373",
+          "opys": "1",
+          "sprava": "22",
+          "year": 1806,
+          "note": "Улигів, ймовірно сучасні Ставищани"
+        }
+      ],
+      "rawDescription": "ДАРО 373-1-21 1806(Сепків);ДАРО 373-1-22 1806(Улигів, ймовірно сучасні Ставищани);"
+    },
+    {
+      "id": "274fd485",
+      "name": "Неідентифіковані(Рів.дух.прав.)",
+      "consistoryBoard": "Рівненське духовне правління",
+      "coordinates": [
+        26.253181,
+        50.617415
+      ],
+      "inRivneOblast": true,
+      "cases": [
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "13",
+          "year": 1806,
+          "note": "Габин"
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "15",
+          "year": 1806,
+          "note": "Гарастів"
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "16",
+          "year": 1806,
+          "note": "Гілів"
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "36",
+          "year": 1806,
+          "note": "Михайлівська церква"
+        },
+        {
+          "archive": "ДАРО",
+          "fond": "381",
+          "opys": "1",
+          "sprava": "68",
+          "year": 1806,
+          "note": "Новий Жуків"
+        }
+      ],
+      "rawDescription": "ДАРО 381-1-13 1806(Габин);ДАРО 381-1-15 1806(Гарастів);ДАРО 381-1-16 1806(Гілів);ДАРО 381-1-36 1806(Михайлівська церква);ДАРО 381-1-68 1806(Новий Жуків);"
+    }
+  ]
+}
